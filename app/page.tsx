@@ -25,6 +25,15 @@ function Card({ title, value, total, why, sql }: {
   );
 }
 
+const PASS_LABEL: Record<string, string> = {
+  p1_email: "P1 · Mismo email (y móvil compatible) → fusionado",
+  p2_phone: "P2 · Mismo móvil, sin email en conflicto → fusionado",
+  p3_phone_diff_email: "P3 · Mismo móvil, emails distintos → fusionado y marcado",
+  p4_new_pending_review: "P4 · Mismo email, móvil distinto → NO fusionado, a revisión",
+  p5_new_pending_review: "P5 · Solo coincide el nombre → NO fusionado, a revisión",
+  p6_new: "P6 · Nada coincide → contacto nuevo",
+};
+
 async function QualityPanel() {
   await connection(); // datos en vivo: se leen en cada visita, no al compilar
   let supabase;
@@ -71,7 +80,7 @@ async function QualityPanel() {
         <tbody>
           {(passes ?? []).map((p: { match_method: string; source_rows: number; contacts: number }) => (
             <tr key={p.match_method} className="border-t border-neutral-100">
-              <td className="py-2 font-mono text-xs">{p.match_method}</td>
+              <td className="py-2">{PASS_LABEL[p.match_method] ?? p.match_method} <span className="font-mono text-[11px] text-neutral-400">{p.match_method}</span></td>
               <td className="py-2 text-right tabular-nums">{fmtInt(p.source_rows)}</td>
               <td className="py-2 text-right tabular-nums">{fmtInt(p.contacts)}</td>
             </tr>
