@@ -18,9 +18,9 @@ const SOURCES = [
 export type LoadResult = { ok: boolean; lines: string[] };
 
 export async function loadSources(): Promise<LoadResult> {
-  const supabase = db();
   const lines: string[] = [];
   try {
+    const supabase = db();
     for (const s of SOURCES) {
       const text = await readFile(path.join(process.cwd(), "data", s.file), "utf8");
       const rows = parseCsv(text);
@@ -42,11 +42,15 @@ export async function loadSources(): Promise<LoadResult> {
 }
 
 export async function runResolution(): Promise<LoadResult> {
-  const { data, error } = await db().rpc("resolve_identities");
-  if (error) return { ok: false, lines: [`Error: ${error.message}`] };
-  revalidatePath("/", "layout");
-  return {
-    ok: true,
-    lines: (data as { step: string; rows_processed: number }[]).map((r) => `${r.step}: ${r.rows_processed} filas`),
-  };
+  try {
+    const { data, error } = await db().rpc("resolve_identities");
+    if (error) return { ok: false, lines: [`Error: ${error.message}`] };
+    revalidatePath("/", "layout");
+    return {
+      ok: true,
+      lines: (data as { step: string; rows_processed: number }[]).map((r) => `${r.step}: ${r.rows_processed} filas`),
+    };
+  } catch (e) {
+    return { ok: false, lines: [`Error: ${(e as Error).message}`] };
+  }
 }
