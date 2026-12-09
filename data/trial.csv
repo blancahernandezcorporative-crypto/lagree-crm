@@ -1,0 +1,105 @@
+request_id,name,email,instagram,mobile,requested_at,trial_date,attended,marketing_ok
+TR-0001,Lucía  Ortiz Suárez,lucia.ortiz29@example.com,@lucia_ortiz50,681 96 00 13,08/09/2026,10/09/2026,sí,sí
+TR-0002,Claudia Gallardo Pastor,claudia.gallardo90@example.org,@claudia_gallardo59,0034737940265,20/08/2024,26/08/2024,sí,sí
+TR-0003,Macarena Lozano Ferrer,macarena.lozano25@example.org,@macarena_lozano87,603-413-164,17/02/2025,22/02/2025,sí,sí
+TR-0004,Almudena Santos Ramírez,almudena.santos86@example.net,@almudena_santos87,0034692832764,21/03/2025,27/03/2025,sí,no
+TR-0005,Alba Soler León,alba.soler77@example.com,@alba_soler26,,01/05/2026,06/05/2026,sí,no
+TR-0006,Ainhoa Cortés Moreno,ainhoa.cortes38@example.net,@ainhoa_cortes87,,21/06/2025,25/06/2025,sí,sí
+TR-0007,ALMUDENA NAVARRO LORENZO,almudena.9690@example.net,@almudena_navarro49,,30/05/2025,04/06/2025,sí,no
+TR-0008,Martina Gómez Herrero,martina.gomez99@example.com,@martina_gomez28,0034678248963,25/10/2025,31/10/2025,sí,no
+TR-0009,maría martín bravo,maria.5081@example.com,@maria_martin56,,29/08/2025,05/09/2025,sí,sí
+TR-0010,Sofía Herrera Montero,sofia.herrera13@example.com,@sofia_herrera43,,24/01/2025,26/01/2025,sí,sí
+TR-0011,Cayetana Delgado Cabrera,cayetana.delgado37@example.net,@cayetana_delgado15,723430980,19/09/2024,26/09/2024,sí,sí
+TR-0012,Olivia Reyes Pascual,Olivia.reyes21@example.com,@olivia_reyes87,+34 621 913 619,30/05/2026,04/06/2026,sí,sí
+TR-0013,MARTA VIDAL SOTO,marta.2468@example.org,@marta_vidal14,,08/05/2026,13/05/2026,sí,sí
+TR-0014,Rocío Ramírez Soler,rocio.ramirez82@example.net,@rocio_ramirez81,740-164-005,05/10/2025,08/10/2025,sí,sí
+TR-0015,Julia Montero Bravo,julia.montero55@example.org,@julia_montero33,611-280-598,28/08/2025,01/09/2025,sí,sí
+TR-0016,Almudena Martínez Santos,almudena.martinez27@example.org,@almudena_martinez87,615869232,04/01/2026,09/01/2026,sí,no
+TR-0017,rocío gallego velasco,rocio.2298@example.net,@rocio_gallego74,,09/06/2026,12/06/2026,sí,sí
+TR-0018,Paula  Bravo Márquez,paula.bravo1@example.org,@paula_bravo41,656-159-514,22/12/2024,25/12/2024,sí,sí
+TR-0019,Sara Vicente Pastor,sara.vicente42@example.net,@sara_vicente13,+34 773 872 148,26/05/2024,30/05/2024,sí,sí
+TR-0020,Cayetana Caballero Calvo,cayetana.caballero32@example.com,@cayetana_caballero23,+34616328708,24/04/2026,27/04/2026,sí,no
+TR-0021,Ana Campos Velasco,ana.campos68@example.org,@ana_campos82,+34 779 868 727,06/04/2026,12/04/2026,sí,sí
+TR-0022,Leticia Ortiz Aguilar,leticia.ortiz63@example.org,@leticia_ortiz37,647 14 34 55,03/04/2026,10/04/2026,sí,sí
+TR-0023,cayetana cortés velasco,cayetana.cortes87@example.net,@cayetana_cortes48,672980699,05/08/2025,12/08/2025,sí,sí
+TR-0024,ANA CAMPOS VAZQUEZ,ana.5131@example.org,@ana_campos93,,20/09/2025,23/09/2025,sí,no
+TR-0025,BEATRIZ CAMPOS ESTEBAN,beatriz.campos33@example.net,@beatriz_campos61,699 12 41 90,14/02/2026,18/02/2026,sí,sí
+TR-0026,martina hidalgo morales,martina.hidalgo89@example.net,@martina_hidalgo93,+34 770 143 634,30/09/2026,04/10/2026,sí,sí
+TR-0027,Irene Ramos Serrano,irene.ramos95@example.net,@irene_ramos38,0034798941343,05/10/2025,12/10/2025,sí,sí
+TR-0028,Jaime Fuentes Moreno,jaime.fuentes9@example.net,@jaime_fuentes72,+34719022941,28/07/2026,03/08/2026,sí,sí
+TR-0029,eva mora arias,eva.8122@example.org,@eva_mora34,,08/05/2025,14/05/2025,sí,sí
+TR-0030,BEATRIZ CARMONA SERRANO,beatriz.carmona34@example.org,@beatriz_carmona80,+34623281206,11/03/2025,15/03/2025,sí,no
+TR-0031,Paula Molina Rubio,paula.molina91@example.net ,@paula_molina92,+34 713 493 618,27/03/2026,30/03/2026,sí,sí
+TR-0032,Rodrigo Alonso Martín, rodrigo.alonso8@example.com ,@rodrigo_alonso72,+34 799 471 746,04/01/2026,09/01/2026,sí,sí
+TR-0033,Marta Mora Martínez,marta.mora56@example.org,@marta_mora54,,09/03/2026,11/03/2026,sí,no
+TR-0034,Irene Vega Aguilar, irene.vega84@example.net ,@irene_vega14,,11/08/2026,18/08/2026,sí,sí
+TR-0035,alba garrido gallego,alba.7892@example.org,@alba_garrido13,,29/08/2026,02/09/2026,sí,no
+TR-0036,Noelia García Soto,Noelia.garcia70@example.net,@noelia_garcia60,+34 703 859 770,05/05/2026,11/05/2026,sí,sí
+TR-0037,andrea herrera esteban,ANDREA.HERRERA63@EXAMPLE.COM,@andrea_herrera86,+34 693 248 086,10/06/2026,16/06/2026,sí,sí
+TR-0038,AINHOA PARRA DELGADO,ainhoa.parra79@example.net,@ainhoa_parra21,+34634843443,16/09/2024,18/09/2024,no,no
+TR-0039,Rodrigo Vargas Vidal,rodrigo.vargas32@example.com,@rodrigo_vargas91,795-327-877,23/06/2025,28/06/2025,no,sí
+TR-0040,ANA VELASCO ESTEBAN,Ana.velasco95@example.org,@ana_velasco57,+34668505423,16/02/2026,21/02/2026,no,no
+TR-0041,BEGONA SANCHEZ PASTOR,begona.sanchez43@example.net,@begona_sanchez46,656-676-527,26/01/2026,29/01/2026,no,sí
+TR-0042,Ainhoa Garrido Alonso,ainhoa.garrido18@example.com,@ainhoa_garrido70,+34 772 779 010,25/10/2026,01/11/2026,no,sí
+TR-0043,Pablo Arias Cabrera,Pablo.arias89@example.net,@pablo_arias78,661 36 96 81,08/10/2024,12/10/2024,no,no
+TR-0044,Macarena Torres Rojas,macarena.torres57@example.com,@macarena_torres85,0034753794738,11/08/2025,15/08/2025,no,sí
+TR-0045,TERESA LOZANO CALVO,teresa.lozano47@example.com,@teresa_lozano46,709-835-841,08/08/2025,11/08/2025,no,sí
+TR-0046,Pilar Sanz Cabrera,pilar.sanz10@example.org,@pilar_sanz12,627677359,20/09/2025,25/09/2025,sí,sí
+TR-0047,Patricia Garrido Torres,patricia.garrido10@example.org,@patricia_garrido29,688355231,27/06/2026,02/07/2026,sí,sí
+TR-0048,Ana Morales Caballero,ana.morales4@example.net,@ana_morales57,+34778291146,26/07/2026,30/07/2026,sí,no
+TR-0049,AINHOA FUENTES GUERRERO,ainhoa.fuentes71@example.com,@ainhoa_fuentes1,641-247-826,28/06/2025,05/07/2025,no,no
+TR-0050,Martina  Romero Reyes,martina.romero60@example.net,@martina_romero21,,26/04/2026,30/04/2026,no,sí
+TR-0051,Irene Vargas Crespo,Irene.vargas52@example.net,@irene_vargas19,,25/12/2024,27/12/2024,no,sí
+TR-0052,Natalia Garrido Sanz,natalia.garrido75@example.org,@natalia_garrido7,+34645301742,06/12/2025,13/12/2025,sí,no
+TR-0053,Ignacio Núñez Parra,ignacio.nunez16@example.org,@ignacio_nunez22,759-332-727,19/04/2025,26/04/2025,no,no
+TR-0054,Nuria Vega Herrero,nuria.vega86@example.com,@nuria_vega89,,26/11/2024,29/11/2024,sí,sí
+TR-0055,Noelia Gil Ferrer,noelia.gil69@example.com,@noelia_gil7,+34658713971,05/08/2026,08/08/2026,no,sí
+TR-0056,Ana Nieto Vidal,Ana.nieto59@example.org,@ana_nieto35,+34 687 406 403,22/03/2025,28/03/2025,no,sí
+TR-0057,Sofía Lorenzo Pérez,sofia.lorenzo9@example.net,@sofia_lorenzo34,+34 646 226 567,23/08/2025,30/08/2025,sí,sí
+TR-0058,mónica romero pastor,monica.romero45@example.com,@monica_romero58,,07/12/2024,11/12/2024,no,no
+TR-0059,Mónica Cano Molina,monica.cano32@example.net,@monica_cano2,,15/01/2026,20/01/2026,no,sí
+TR-0060,Paula Peña Mora,paula.pena87@example.org,@paula_pena60,+34 630 673 830,26/09/2025,02/10/2025,sí,sí
+TR-0061,ángela iglesias ferrer,angela.iglesias77@example.org,@angela_iglesias65,734-283-644,03/09/2026,05/09/2026,no,sí
+TR-0062,irene carmona moya,irene.carmona55@example.org,@irene_carmona77,,08/10/2025,12/10/2025,no,sí
+TR-0063,Olivia Morales Blanco,Olivia.morales39@example.org,@olivia_morales83,+34 670 866 882,17/11/2024,22/11/2024,no,sí
+TR-0064,ainhoa jiménez peña,ainhoa.jimenez48@example.com,@ainhoa_jimenez83,,21/03/2025,25/03/2025,sí,no
+TR-0065,Olivia Ramírez Garrido,olivia.ramirez39@example.com,@olivia_ramirez66,,11/12/2025,16/12/2025,no,sí
+TR-0066,Carlota Herrero Pastor,carlota.herrero46@example.net,@carlota_herrero61,,11/07/2024,18/07/2024,no,sí
+TR-0067,patricia alonso gonzález,patricia.alonso34@example.org,@patricia_alonso25,742353693,08/12/2026,10/12/2026,,sí
+TR-0068,Gonzalo Ortega Carrasco,gonzalo.ortega93@example.org,@gonzalo_ortega48,0034772522872,26/12/2024,29/12/2024,no,no
+TR-0069,ALEJANDRO LOPEZ MARTIN,alejandro.lopez86@example.com,@alejandro_lopez79,662-312-038,03/06/2026,05/06/2026,sí,sí
+TR-0070,MACARENA FUENTES SOTO,macarena.fuentes63@example.com,@macarena_fuentes61,,29/05/2026,03/06/2026,sí,sí
+TR-0071,Victoria Domínguez Díaz,victoria.dominguez13@example.org,@victoria_dominguez14,+34633984546,02/07/2024,09/07/2024,no,sí
+TR-0072,Ángela Suárez Esteban,Angela.suarez29@example.net,@angela_suarez37,601666870,22/12/2024,24/12/2024,sí,sí
+TR-0073,Martina Márquez Román,martina.marquez43@example.org,@martina_marquez77,+34 680 339 740,18/04/2025,24/04/2025,sí,no
+TR-0074,Mónica Ibáñez Soto,monica.ibanez5@example.com,@monica_ibanez42,703926142,07/10/2025,11/10/2025,no,sí
+TR-0075,CAYETANA MOYA LORENZO,cayetana.moya43@example.net,@cayetana_moya14,+34 618 501 631,02/10/2024,04/10/2024,sí,sí
+TR-0076,EVA MENDEZ MEDINA,Eva.mendez4@example.org,@eva_mendez45,,20/01/2026,23/01/2026,no,sí
+TR-0077,Macarena Marín Suárez,macarena.marin92@example.com,@macarena_marin91,0034642626551,13/05/2026,20/05/2026,sí,sí
+TR-0078,almudena castro díaz,almudena.castro17@example.com,@almudena_castro61,,25/03/2026,01/04/2026,sí,sí
+TR-0079,Eva Medina Prieto,eva.medina2example.net,@eva_medina89,0034761839826,09/07/2025,14/07/2025,no,sí
+TR-0080,Martina Alonso Gómez,martina.alonso22@example.net,@martina_alonso77,0034764715437,11/05/2026,14/05/2026,no,sí
+TR-0081,Ana Sanz García,ana.sanz51@example.net,@ana_sanz87,,06/10/2025,09/10/2025,no,no
+TR-0082,Silvia Domínguez Méndez,Silvia.dominguez41@example,@silvia_dominguez11,+34 793 564 651,28/05/2026,04/06/2026,no,sí
+TR-0083,Pablo Soler Montero,Pablo.soler4example.org,@pablo_soler88,+34737416724,18/04/2025,21/04/2025,sí,sí
+TR-0084,Victoria Cano Martín,victoria.cano58@example.org,@victoria_cano79,796 88 68 05,04/10/2024,07/10/2024,no,no
+TR-0085,Leticia Jiménez Díaz,leticia.jimenez99@example.com,@leticia_jimenez88,729-096-561,07/12/2026,12/12/2026,,sí
+TR-0086,Lorena Hidalgo Durán,lorena.hidalgo89@example.org,@lorena_hidalgo1,,02/10/2025,09/10/2025,no,sí
+TR-0087,Marta Moreno Alonso,marta.moreno45@example.net,@marta_moreno77,0034773875717,05/11/2026,07/11/2026,no,no
+TR-0088,Raquel Martínez Bravo,raquel.martinez15@example.com,@raquel_martinez11,+34712382825,17/08/2024,23/08/2024,no,sí
+TR-0089,Pilar  Carmona Vázquez,pilar.carmona24@example,@pilar_carmona44,,06/04/2025,08/04/2025,no,no
+TR-0090,Sofía Ferrer Díaz,sofia.ferrer69@example.com,@sofia_ferrer34,,28/11/2025,30/11/2025,no,sí
+TR-0091,Elena Castillo Santos,elena.castillo59example.org,@elena_castillo32,+34649912513,04/06/2025,10/06/2025,sí,sí
+TR-0092,CRISTINA NIETO PRIETO,Cristina.nieto54@example.org,@cristina_nieto89,696627828,26/11/2024,28/11/2024,no,sí
+TR-0093,Silvia Peña Arias,SILVIA.PENA7@EXAMPLE.NET,@silvia_pena87,+34 672 368 876,18/06/2026,20/06/2026,no,sí
+TR-0094,Julia Carrasco Torres,JULIA.CARRASCO11@EXAMPLE.ORG,@julia_carrasco22,634043842,06/12/2025,13/12/2025,no,sí
+TR-0095,Martina Montero Nieto,martina.montero15@example.org ,@martina_montero59,0034648580783,06/03/2025,08/03/2025,no,sí
+TR-0096,INES SANZ LOPEZ,ines.sanz58@example.net,@ines_sanz20,,12/06/2026,18/06/2026,sí,sí
+TR-0097,Beatriz Ramírez Pérez,beatriz.ramirez73@example.net,@beatriz_ramirez64,0034798254494,29/11/2024,02/12/2024,no,no
+TR-0098,Laura Romero Gallego,laura.romero8@example.net ,@laura_romero62,623-253-672,15/11/2024,19/11/2024,sí,sí
+TR-0099,Cayetana Peña Martín,cayetana.pena82@example.com,@cayetana_pena61,0034784577590,03/12/2026,05/12/2026,sí,sí
+TR-0100,Carlos Velasco Esteban,Carlos.velasco46@example.com,@carlos_velasco23,736-374-545,19/03/2025,24/03/2025,no,sí
+TR-0101,Martina Cortés Soler,martina.cortes98@example.com,@martina_cortes88,+34 617 012 770,11/03/2025,16/03/2025,no,sí
+TR-0102,Martina Hidalgo Morales,Martina.hidalgo84@example.net,@martina_hidalgo24,,22/09/2026,24/09/2026,no,sí
+TR-0103,Elena Campos Muñoz,elena.campos93@example.org,@elena_campos19,,24/11/2025,26/11/2025,sí,sí
+TR-0104,Ainhoa Cortés Moreno,ainhoa.cortes88@example.net,@ainhoa_cortes55,,29/03/2026,01/04/2026,no,sí

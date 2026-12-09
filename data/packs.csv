@@ -1,0 +1,440 @@
+purchase_id,name,email,mobile,pack_type,classes_included,price_eur,purchased_at,expires_at,marketing_ok
+PK-0001,Lucía Ortiz Suárez,lucia.ortiz29@example.com,681 96 00 13,Bono 5 clases,5,95.00,2026-09-17,2026-11-16,sí
+PK-0002,Lucía Ortiz Suárez,lucia.ortiz29@example.com,681 96 00 13,Bono 10 clases,10,170.00,2026-11-06,2027-02-04,Si
+PK-0003,Claudia Gallardo Pastor,claudia.gallardo90@example.org,+34737940265,Bono 5 clases,5,95.00,2024-09-04,2024-11-03,sí
+PK-0004,Claudia Gallardo Pastor,claudia625@example.org,+34737940265,Bono 5 clases,5,95.00,2024-10-22,2024-12-21,true
+PK-0005,Claudia Gallardo Pastor,claudia625@example.org,+34737940265,Bono 5 clases,5,95.00,2024-12-06,2025-02-04,1
+PK-0006,Claudia Gallardo Pastor,claudia625@example.org,+34737940265,Bono 20 clases,20,300.00,2025-01-22,2025-07-21,sí
+PK-0007,Gonzalo Díaz Ruiz,gonzalo.diaz49@example.com,759407816,Bono 5 clases,5,95.00,2026-02-11,2026-04-12,1
+PK-0008,Gonzalo Díaz Ruiz,gonzalo.diaz49@example.com,759407816,Bono 5 clases,5,95.00,2026-03-27,2026-05-26,1
+PK-0009,Gonzalo Díaz Ruiz,gonzalo.diaz49@example.com,759407816,Bono 10 clases,10,170.00,2026-05-04,2026-08-02,Si
+PK-0010,Gonzalo Díaz Ruiz,gonzalo.diaz49@example.com,759407816,Bono 20 clases,20,300.00,2026-07-09,2027-01-05,sí
+PK-0011,Gonzalo Díaz Ruiz,gonzalo.diaz49@example.com,759407816,Bono 5 clases,5,95.00,2026-12-06,2027-02-04,Si
+PK-0012,Macarena Lozano Ferrer,macarena.lozano25@example.org,+34 603 413 164,Bono 10 clases,10,170.00,2025-03-09,2025-06-07,1
+PK-0013,Macarena Lozano Ferrer,macarena729@example.com,+34 603 413 164,Bono 5 clases,5,95.00,2025-05-26,2025-07-25,sí
+PK-0014,Macarena Lozano Ferrer,macarena729@example.com,+34 603 413 164,Bono 10 clases,10,170.00,2025-06-30,2025-09-28,1
+PK-0015,Macarena Lozano Ferrer,macarena729@example.com,+34 603 413 164,Bono 5 clases,5,95.00,2025-09-20,2025-11-19,sí
+PK-0016,Macarena Lozano Ferrer,macarena729@example.com,+34 603 413 164,Bono 10 clases,10,170.00,2025-11-06,2026-02-04,1
+PK-0017,Macarena Lozano Ferrer,macarena729@example.com,+34 603 413 164,Bono 20 clases,20,300.00,2026-01-12,2026-07-11,1
+PK-0018,Macarena Lozano Ferrer,macarena729@example.com,+34 603 413 164,Bono 5 clases,5,95.00,2026-06-22,2026-08-21,1
+PK-0019,Macarena Lozano Ferrer,macarena729@example.com,+34 603 413 164,Bono 5 clases,5,95.00,2026-08-08,2026-10-07,1
+PK-0020,Macarena Lozano Ferrer,macarena729@example.com,+34 603 413 164,Bono 5 clases,5,95.00,2026-09-26,2026-11-25,Si
+PK-0021,Macarena Lozano Ferrer,macarena729@example.com,+34 603 413 164,Bono 10 clases,10,170.00,2026-11-04,2027-02-02,Si
+PK-0022,Almudena Santos Ramírez,almudena.santos86@example.net,0034692832764,Bono 10 clases,10,170.00,2025-04-15,2025-07-14,0
+PK-0023,Almudena Santos Ramírez,almudena.santos86@example.net,0034692832764,Bono 5 clases,5,95.00,2025-07-08,2025-09-06,0
+PK-0024,Silvia Pérez Molina,silvia.perez5@example.net,0034741395376,Bono 10 clases,10,170.00,2025-08-12,2025-11-10,true
+PK-0025,Silvia Pérez Molina,silvia.perez5@example.net,0034741395376,Bono 10 clases,10,170.00,2025-09-21,2025-12-20,sí
+PK-0026,Silvia Pérez Molina,silvia.perez5@example.net,0034741395376,Bono 5 clases,5,95.00,2025-11-07,2026-01-06,true
+PK-0027,Silvia Pérez Molina,silvia.perez5@example.net,0034741395376,Bono 5 clases,5,95.00,2025-12-10,2026-02-08,true
+PK-0028,Silvia Pérez Molina,silvia.perez5@example.net,0034741395376,Bono 10 clases,10,170.00,2026-01-03,2026-04-03,true
+PK-0029,Silvia Pérez Molina,silvia.perez5@example.net,0034741395376,Bono 10 clases,10,170.00,2026-02-14,2026-05-15,Si
+PK-0030,Silvia Pérez Molina,silvia.perez5@example.net,0034741395376,Bono 5 clases,5,95.00,2026-03-29,2026-05-28,sí
+PK-0031,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 5 clases,5,95.00,2025-01-13,2025-03-14,0
+PK-0032,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 5 clases,5,95.00,2025-02-19,2025-04-20,no
+PK-0033,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 5 clases,5,95.00,2025-03-26,2025-05-25,false
+PK-0034,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 20 clases,20,300.00,2025-04-26,2025-10-23,false
+PK-0035,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 5 clases,5,95.00,2025-07-01,2025-08-30,no
+PK-0036,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 5 clases,5,95.00,2025-08-06,2025-10-05,0
+PK-0037,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 5 clases,5,95.00,2025-08-31,2025-10-30,no
+PK-0038,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 5 clases,5,95.00,2025-10-02,2025-12-01,false
+PK-0039,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 10 clases,10,170.00,2025-10-31,2026-01-29,false
+PK-0040,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 10 clases,10,170.00,2025-12-15,2026-03-15,0
+PK-0041,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 10 clases,10,170.00,2026-01-22,2026-04-22,0
+PK-0042,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 5 clases,5,95.00,2026-03-13,2026-05-12,no
+PK-0043,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 5 clases,5,95.00,2026-04-10,2026-06-09,no
+PK-0044,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 10 clases,10,170.00,2026-05-14,2026-08-12,false
+PK-0045,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 10 clases,10,170.00,2026-06-22,2026-09-20,false
+PK-0046,Inés Hidalgo Herrero,ines.hidalgo34@example.org,796532871,Bono 5 clases,5,95.00,2026-08-06,2026-10-05,0
+PK-0047,Alba Soler León,alba.soler77@example.com,0034769784801,Bono 10 clases,10,170.00,2026-05-23,2026-08-21,no
+PK-0048,Alba Soler León,alba.soler77@example.com,0034769784801,Bono 10 clases,10,170.00,2026-06-27,2026-09-25,0
+PK-0049,Alba Soler León,alba.soler77@example.com,0034769784801,Bono 10 clases,10,170.00,2026-08-17,2026-11-15,no
+PK-0050,Alba Soler León,alba.soler77@example.com,0034769784801,Bono 10 clases,10,170.00,2026-10-07,2027-01-05,false
+PK-0051,Alba Soler León,alba.soler77@example.com,0034769784801,Bono 10 clases,10,170.00,2026-11-15,2027-02-13,false
+PK-0052,Ainhoa Cortés Moreno,ainhoa.cortes38@example.net,0034670482814,Bono 5 clases,5,95.00,2025-07-05,2025-09-03,1
+PK-0053,Ainhoa Cortés Moreno,ainhoa844@example.org,0034670482814,Bono 5 clases,5,95.00,2025-08-22,2025-10-21,1
+PK-0054,Ainhoa Cortés Moreno,ainhoa844@example.org,0034670482814,Bono 10 clases,10,170.00,2025-09-23,2025-12-22,sí
+PK-0055,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 10 clases,10,170.00,2025-06-11,2025-09-09,0
+PK-0056,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 10 clases,10,170.00,2025-07-30,2025-10-28,no
+PK-0057,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 10 clases,10,170.00,2025-08-25,2025-11-23,0
+PK-0058,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 5 clases,5,95.00,2025-10-19,2025-12-18,false
+PK-0059,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 10 clases,10,170.00,2025-11-15,2026-02-13,no
+PK-0060,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 10 clases,10,170.00,2025-12-30,2026-03-30,no
+PK-0061,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 5 clases,5,95.00,2026-02-05,2026-04-06,false
+PK-0062,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 5 clases,5,95.00,2026-03-02,2026-05-01,no
+PK-0063,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 10 clases,10,170.00,2026-04-02,2026-07-01,false
+PK-0064,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 10 clases,10,170.00,2026-05-07,2026-08-05,no
+PK-0065,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 5 clases,5,95.00,2026-06-19,2026-08-18,no
+PK-0066,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 10 clases,10,170.00,2026-07-02,2026-09-30,no
+PK-0067,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 5 clases,5,95.00,2026-08-04,2026-10-03,false
+PK-0068,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 5 clases,5,95.00,2026-09-04,2026-11-03,false
+PK-0069,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 5 clases,5,95.00,2026-09-25,2026-11-24,no
+PK-0070,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 5 clases,5,95.00,2026-10-27,2026-12-26,no
+PK-0071,Almudena Navarro Lorenzo,almudena.navarro68@example.com,770-154-303,Bono 10 clases,10,170.00,2026-11-29,2027-02-27,no
+PK-0072,Martina Gómez Herrero,martina.gomez99@example.com,678-248-963,Bono 20 clases,20,300.00,2025-11-02,2026-05-01,0
+PK-0073,Martina Gómez Herrero,martina.gomez99@example.com,678-248-963,Bono 20 clases,20,300.00,2026-01-12,2026-07-11,no
+PK-0074,Martina Gómez Herrero,martina.gomez99@example.com,678-248-963,Bono 5 clases,5,95.00,2026-03-28,2026-05-27,false
+PK-0075,Martina Gómez Herrero,martina.gomez99@example.com,678-248-963,Bono 10 clases,10,170.00,2026-04-30,2026-07-29,0
+PK-0076,Martina Gómez Herrero,martina.gomez99@example.com,678-248-963,Bono 5 clases,5,95.00,2026-06-21,2026-08-20,no
+PK-0077,Martina Gómez Herrero,martina.gomez99@example.com,678-248-963,Bono 5 clases,5,95.00,2026-07-23,2026-09-21,no
+PK-0078,Martina Gómez Herrero,martina.gomez99@example.com,678-248-963,Bono 5 clases,5,95.00,2026-07-30,2026-09-28,no
+PK-0079,Martina Gómez Herrero,martina.gomez99@example.com,678-248-963,Bono 5 clases,5,95.00,2026-09-04,2026-11-03,false
+PK-0080,Martina Gómez Herrero,martina.gomez99@example.com,678-248-963,Bono 10 clases,10,170.00,2026-09-17,2026-12-16,false
+PK-0081,Martina Gómez Herrero,martina.gomez99@example.com,678-248-963,Bono 10 clases,10,170.00,2026-10-30,2027-01-28,false
+PK-0082,Raquel Calvo Velasco,raquel.calvo84@example.net,787-133-150,Bono 10 clases,10,170.00,2024-06-21,2024-09-19,Si
+PK-0083,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 10 clases,10,170.00,2024-08-05,2024-11-03,1
+PK-0084,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 20 clases,20,300.00,2024-09-09,2025-03-08,1
+PK-0085,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 5 clases,5,95.00,2024-11-22,2025-01-21,true
+PK-0086,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 5 clases,5,95.00,2024-12-19,2025-02-17,sí
+PK-0087,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 5 clases,5,95.00,2025-01-11,2025-03-12,Si
+PK-0088,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 10 clases,10,170.00,2025-01-29,2025-04-29,1
+PK-0089,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 10 clases,10,170.00,2025-03-20,2025-06-18,1
+PK-0090,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 5 clases,5,95.00,2025-04-16,2025-06-15,Si
+PK-0091,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 5 clases,5,95.00,2025-05-12,2025-07-11,true
+PK-0092,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 10 clases,10,170.00,2025-06-14,2025-09-12,Si
+PK-0093,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 10 clases,10,170.00,2025-07-28,2025-10-26,1
+PK-0094,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 20 clases,20,300.00,2025-09-09,2026-03-08,sí
+PK-0095,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 5 clases,5,95.00,2025-11-23,2026-01-22,sí
+PK-0096,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 20 clases,20,300.00,2025-12-09,2026-06-07,Si
+PK-0097,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 20 clases,20,300.00,2026-02-14,2026-08-13,sí
+PK-0098,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 5 clases,5,95.00,2026-04-26,2026-06-25,sí
+PK-0099,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 20 clases,20,300.00,2026-05-26,2026-11-22,sí
+PK-0100,Raquel Calvo Velasco,raquel211@example.net,787-133-150,Bono 5 clases,5,95.00,2026-07-30,2026-09-28,Si
+PK-0101,María Martín Bravo,maria.martin81@example.com,610 51 83 47,Bono 10 clases,10,170.00,2025-09-19,2025-12-18,Si
+PK-0102,María Martín Bravo,maria.martin81@example.com,610 51 83 47,Bono 5 clases,5,95.00,2025-11-30,2026-01-29,sí
+PK-0103,María Martín Bravo,maria.martin81@example.com,610 51 83 47,Bono 5 clases,5,95.00,2026-01-11,2026-03-12,sí
+PK-0104,María Martín Bravo,maria.martin81@example.com,610 51 83 47,Bono 5 clases,5,95.00,2026-02-17,2026-04-18,sí
+PK-0105,María Martín Bravo,maria.martin81@example.com,610 51 83 47,Bono 5 clases,5,95.00,2026-03-30,2026-05-29,true
+PK-0106,María Martín Bravo,maria.martin81@example.com,610 51 83 47,Bono 20 clases,20,300.00,2026-05-23,2026-11-19,1
+PK-0107,María Martín Bravo,maria.martin81@example.com,610 51 83 47,Bono 10 clases,10,170.00,2026-11-14,2027-02-12,Si
+PK-0108,Ángela Ferrer Vega,angela.ferrer32@example.net,0034731165667,Bono 10 clases,10,170.00,2026-09-07,2026-12-06,1
+PK-0109,Ángela Ferrer Vega,angela.ferrer32@example.net,0034731165667,Bono 10 clases,10,170.00,2026-10-20,2027-01-18,true
+PK-0110,Ángela Ferrer Vega,angela.ferrer32@example.net,0034731165667,Bono 10 clases,10,170.00,2026-11-27,2027-02-25,sí
+PK-0111,Ainhoa Hernández Pérez,ainhoa.hernandez52@example.org,713 33 87 26,Bono 10 clases,10,170.00,2026-06-22,2026-09-20,1
+PK-0112,Ainhoa Hernández Pérez,ainhoa.hernandez52@example.org,713 33 87 26,Bono 10 clases,10,170.00,2026-07-23,2026-10-21,1
+PK-0113,Ainhoa Hernández Pérez,ainhoa.hernandez52@example.org,713 33 87 26,Bono 20 clases,20,300.00,2026-09-09,2027-03-08,1
+PK-0114,Ainhoa Hernández Pérez,ainhoa.hernandez52@example.org,713 33 87 26,Bono 10 clases,10,170.00,2026-11-17,2027-02-15,true
+PK-0115,Sofía Herrera Montero,sofia.herrera13@example.com,613267736,Bono 10 clases,10,170.00,2025-02-09,2025-05-10,true
+PK-0116,Sofía Herrera Montero,sofia216@example.org,613267736,Bono 10 clases,10,170.00,2025-03-28,2025-06-26,sí
+PK-0117,Sofía Herrera Montero,sofia216@example.org,613267736,Bono 5 clases,5,95.00,2025-05-04,2025-07-03,1
+PK-0118,Cayetana Delgado Cabrera,cayetana.delgado37@example.net,0034723430980,Bono 10 clases,10,170.00,2024-10-09,2025-01-07,Si
+PK-0119,Cayetana Delgado Cabrera,cayetana615@example.com,0034723430980,Bono 10 clases,10,170.00,2024-11-29,2025-02-27,Si
+PK-0120,Cayetana Delgado Cabrera,cayetana615@example.com,0034723430980,Bono 10 clases,10,170.00,2025-01-10,2025-04-10,Si
+PK-0121,Cayetana Delgado Cabrera,cayetana615@example.com,0034723430980,Bono 5 clases,5,95.00,2025-02-21,2025-04-22,true
+PK-0122,Cayetana Delgado Cabrera,cayetana615@example.com,0034723430980,Bono 5 clases,5,95.00,2025-03-22,2025-05-21,sí
+PK-0123,Cayetana Delgado Cabrera,cayetana615@example.com,0034723430980,Bono 5 clases,5,95.00,2025-04-07,2025-06-06,1
+PK-0124,Cayetana Delgado Cabrera,cayetana615@example.com,0034723430980,Bono 5 clases,5,95.00,2025-04-21,2025-06-20,sí
+PK-0125,Cayetana Delgado Cabrera,cayetana615@example.com,0034723430980,Bono 5 clases,5,95.00,2025-05-17,2025-07-16,true
+PK-0126,Cayetana Delgado Cabrera,cayetana615@example.com,0034723430980,Bono 10 clases,10,170.00,2025-06-10,2025-09-08,true
+PK-0127,Cayetana Delgado Cabrera,cayetana615@example.com,0034723430980,Bono 10 clases,10,170.00,2025-07-17,2025-10-15,Si
+PK-0128,Cayetana Delgado Cabrera,cayetana615@example.com,0034723430980,Bono 10 clases,10,170.00,2025-08-31,2025-11-29,true
+PK-0129,Cayetana Delgado Cabrera,cayetana615@example.com,0034723430980,Bono 5 clases,5,95.00,2025-10-05,2025-12-04,sí
+PK-0130,Cayetana Delgado Cabrera,cayetana615@example.com,0034723430980,Bono 20 clases,20,300.00,2025-10-23,2026-04-21,sí
+PK-0131,Cayetana Delgado Cabrera,cayetana615@example.com,0034723430980,Bono 20 clases,20,300.00,2026-01-11,2026-07-10,true
+PK-0132,Olivia Reyes Pascual,olivia.reyes21@example.com,621 91 36 19,Bono 5 clases,5,95.00,2026-06-21,2026-08-20,sí
+PK-0133,Marta Vidal Soto,marta.vidal75@example.org,+34 743 534 624,Bono 10 clases,10,170.00,2026-05-19,2026-08-17,sí
+PK-0134,Marta Vidal Soto,marta.vidal75@example.org,+34 743 534 624,Bono 10 clases,10,170.00,2026-08-04,2026-11-02,sí
+PK-0135,Marta Vidal Soto,marta.vidal75@example.org,+34 743 534 624,Bono 10 clases,10,170.00,2026-10-21,2027-01-19,1
+PK-0136,Sofía Fernández Cabrera,sofia.fernandez80@example.org,618 38 42 51,Bono 10 clases,10,170.00,2026-09-20,2026-12-19,Si
+PK-0137,Mónica Bravo Sanz,monica.bravo79@example.org,684 12 41 18,Bono 5 clases,5,95.00,2024-06-30,2024-08-29,sí
+PK-0138,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 10 clases,10,170.00,2024-08-04,2024-11-02,1
+PK-0139,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 5 clases,5,95.00,2024-09-20,2024-11-19,1
+PK-0140,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 5 clases,5,95.00,2024-10-05,2024-12-04,1
+PK-0141,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 5 clases,5,95.00,2024-10-24,2024-12-23,true
+PK-0142,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 5 clases,5,95.00,2024-11-14,2025-01-13,true
+PK-0143,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 5 clases,5,95.00,2024-12-20,2025-02-18,sí
+PK-0144,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 10 clases,10,170.00,2025-01-07,2025-04-07,true
+PK-0145,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 10 clases,10,170.00,2025-02-15,2025-05-16,Si
+PK-0146,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 10 clases,10,170.00,2025-04-07,2025-07-06,true
+PK-0147,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 10 clases,10,170.00,2025-05-09,2025-08-07,true
+PK-0148,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 5 clases,5,95.00,2025-06-18,2025-08-17,sí
+PK-0149,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 10 clases,10,170.00,2025-07-11,2025-10-09,sí
+PK-0150,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 10 clases,10,170.00,2025-08-14,2025-11-12,1
+PK-0151,Mónica Bravo Sanz,monica559@example.net,684 12 41 18,Bono 5 clases,5,95.00,2025-10-03,2025-12-02,sí
+PK-0152,Rocío Ramírez Soler,rocio.ramirez82@example.net,740 16 40 05,Bono 10 clases,10,170.00,2025-10-15,2026-01-13,sí
+PK-0153,Rocío Ramírez Soler,rocio.ramirez82@example.net,740 16 40 05,Bono 5 clases,5,95.00,2025-12-26,2026-02-24,true
+PK-0154,Rocío Ramírez Soler,rocio.ramirez82@example.net,740 16 40 05,Bono 5 clases,5,95.00,2026-01-30,2026-03-31,true
+PK-0155,Rocío Ramírez Soler,rocio.ramirez82@example.net,740 16 40 05,Bono 10 clases,10,170.00,2026-03-04,2026-06-02,Si
+PK-0156,Rocío Ramírez Soler,rocio.ramirez82@example.net,740 16 40 05,Bono 20 clases,20,300.00,2026-05-06,2026-11-02,true
+PK-0157,Rocío Ramírez Soler,rocio.ramirez82@example.net,740 16 40 05,Bono 20 clases,20,300.00,2026-10-16,2027-04-14,1
+PK-0158,Julia Montero Bravo,julia.montero55@example.org,611 28 05 98,Bono 10 clases,10,170.00,2025-09-18,2025-12-17,Si
+PK-0159,Julia Montero Bravo,julia.montero55@example.org,611 28 05 98,Bono 10 clases,10,170.00,2025-11-24,2026-02-22,1
+PK-0160,Julia Montero Bravo,julia.montero55@example.org,611 28 05 98,Bono 5 clases,5,95.00,2026-01-28,2026-03-29,sí
+PK-0161,Julia Montero Bravo,julia.montero55@example.org,611 28 05 98,Bono 10 clases,10,170.00,2026-03-15,2026-06-13,Si
+PK-0162,Julia Montero Bravo,julia.montero55@example.org,611 28 05 98,Bono 5 clases,5,95.00,2026-05-31,2026-07-30,Si
+PK-0163,Julia Montero Bravo,julia.montero55@example.org,611 28 05 98,Bono 10 clases,10,170.00,2026-07-24,2026-10-22,sí
+PK-0164,Almudena Martínez Santos,almudena.martinez27@example.org,615 86 92 32,Bono 5 clases,5,95.00,2026-01-15,2026-03-16,false
+PK-0165,Almudena Martínez Santos,almudena.martinez27@example.org,615 86 92 32,Bono 5 clases,5,95.00,2026-02-03,2026-04-04,no
+PK-0166,Rocío Gallego Velasco,rocio.gallego95@example.com,+34721607337,Bono 5 clases,5,95.00,2026-06-25,2026-08-24,true
+PK-0167,Rocío Gallego Velasco,rocio.gallego95@example.com,+34721607337,Bono 10 clases,10,170.00,2026-07-28,2026-10-26,1
+PK-0168,Patricia Blanco Rodríguez,patricia.blanco85@example.com,+34754145868,Bono 20 clases,20,300.00,2026-04-28,2026-10-25,false
+PK-0169,Patricia Blanco Rodríguez,patricia.blanco85@example.com,+34754145868,Bono 5 clases,5,95.00,2026-09-18,2026-11-17,false
+PK-0170,Patricia Blanco Rodríguez,patricia.blanco85@example.com,+34754145868,Bono 10 clases,10,170.00,2026-10-30,2027-01-28,0
+PK-0171,Teresa Domínguez Durán,teresa.dominguez34@example.com,+34 696 556 981,Bono 5 clases,5,95.00,2026-09-04,2026-11-03,no
+PK-0172,Teresa Domínguez Durán,teresa.dominguez34@example.com,+34 696 556 981,Bono 5 clases,5,95.00,2026-10-09,2026-12-08,0
+PK-0173,Teresa Domínguez Durán,teresa.dominguez34@example.com,+34 696 556 981,Bono 10 clases,10,170.00,2026-11-28,2027-02-26,false
+PK-0174,Paula Bravo Márquez,paula.bravo1@example.org,656-159-514,Bono 10 clases,10,170.00,2025-01-05,2025-04-05,true
+PK-0175,Paula Bravo Márquez,paula.bravo1@example.org,656-159-514,Bono 10 clases,10,170.00,2025-03-11,2025-06-09,true
+PK-0176,Pilar Esteban Marín,pilar.esteban71@example.com,666299468,Bono 10 clases,10,170.00,2026-09-15,2026-12-14,1
+PK-0177,Pilar Esteban Marín,pilar.esteban71@example.com,666299468,Bono 5 clases,5,95.00,2026-10-20,2026-12-19,sí
+PK-0178,Pilar Esteban Marín,pilar.esteban71@example.com,666299468,Bono 5 clases,5,95.00,2026-11-06,2027-01-05,sí
+PK-0179,Sara Vicente Pastor,sara.vicente42@example.net,0034773872148,Bono 10 clases,10,170.00,2024-06-13,2024-09-11,Si
+PK-0180,Sara Vicente Pastor,sara.vicente42@example.net,0034773872148,Bono 5 clases,5,95.00,2024-07-28,2024-09-26,Si
+PK-0181,Sara Vicente Pastor,sara.vicente42@example.net,0034773872148,Bono 20 clases,20,300.00,2024-08-12,2025-02-08,Si
+PK-0182,Sara Vicente Pastor,sara.vicente42@example.net,0034773872148,Bono 10 clases,10,170.00,2024-11-15,2025-02-13,1
+PK-0183,Sara Vicente Pastor,sara.vicente42@example.net,0034773872148,Bono 20 clases,20,300.00,2025-01-10,2025-07-09,sí
+PK-0184,Sara Vicente Pastor,sara.vicente42@example.net,0034773872148,Bono 5 clases,5,95.00,2025-03-23,2025-05-22,true
+PK-0185,Sara Vicente Pastor,sara.vicente42@example.net,0034773872148,Bono 20 clases,20,300.00,2025-04-22,2025-10-19,Si
+PK-0186,Sara Vicente Pastor,sara.vicente42@example.net,0034773872148,Bono 5 clases,5,95.00,2025-07-14,2025-09-12,true
+PK-0187,Sara Vicente Pastor,sara.vicente42@example.net,0034773872148,Bono 10 clases,10,170.00,2025-08-19,2025-11-17,sí
+PK-0188,Sara Vicente Pastor,sara.vicente42@example.net,0034773872148,Bono 5 clases,5,95.00,2025-10-05,2025-12-04,sí
+PK-0189,Inés Moya Núñez,ines.moya29@example.com,0034600379176,Bono 20 clases,20,300.00,2026-07-08,2027-01-04,true
+PK-0190,Inés Moya Núñez,ines.moya29@example.com,0034600379176,Bono 5 clases,5,95.00,2026-11-29,2027-01-28,sí
+PK-0191,Cayetana Caballero Calvo,cayetana.caballero32@example.com,616 32 87 08,Bono 10 clases,10,170.00,2026-05-03,2026-08-01,0
+PK-0192,Ana Campos Velasco,ana.campos68@example.org,+34 779 868 727,Bono 10 clases,10,170.00,2026-04-21,2026-07-20,Si
+PK-0193,Ana Campos Velasco,ana.campos68@example.org,+34 779 868 727,Bono 5 clases,5,95.00,2026-06-11,2026-08-10,1
+PK-0194,Ana Campos Velasco,ana.campos68@example.org,+34 779 868 727,Bono 10 clases,10,170.00,2026-07-02,2026-09-30,1
+PK-0195,Ana Campos Velasco,ana.campos68@example.org,+34 779 868 727,Bono 5 clases,5,95.00,2026-08-02,2026-10-01,1
+PK-0196,Ana Campos Velasco,ana.campos68@example.org,+34 779 868 727,Bono 5 clases,5,95.00,2026-09-05,2026-11-04,sí
+PK-0197,Ana Campos Velasco,ana.campos68@example.org,+34 779 868 727,Bono 5 clases,5,95.00,2026-10-08,2026-12-07,sí
+PK-0198,Ana Campos Velasco,ana.campos68@example.org,+34 779 868 727,Bono 5 clases,5,95.00,2026-10-28,2026-12-27,Si
+PK-0199,Ana Campos Velasco,ana.campos68@example.org,+34 779 868 727,Bono 5 clases,5,95.00,2026-11-15,2027-01-14,sí
+PK-0200,Ana Campos Velasco,ana.campos68@example.org,+34 779 868 727,Bono 20 clases,20,300.00,2026-12-02,2027-05-31,true
+PK-0201,Leticia Ortiz Aguilar,leticia.ortiz63@example.org,647-143-455,Bono 5 clases,5,95.00,2026-04-18,2026-06-17,sí
+PK-0202,Leticia Ortiz Aguilar,leticia.ortiz63@example.org,647-143-455,Bono 5 clases,5,95.00,2026-05-17,2026-07-16,Si
+PK-0203,Leticia Ortiz Aguilar,leticia.ortiz63@example.org,647-143-455,Bono 5 clases,5,95.00,2026-06-01,2026-07-31,Si
+PK-0204,Leticia Ortiz Aguilar,leticia.ortiz63@example.org,647-143-455,Bono 10 clases,10,170.00,2026-06-30,2026-09-28,true
+PK-0205,Leticia Ortiz Aguilar,leticia.ortiz63@example.org,647-143-455,Bono 10 clases,10,170.00,2026-07-28,2026-10-26,sí
+PK-0206,Leticia Ortiz Aguilar,leticia.ortiz63@example.org,647-143-455,Bono 10 clases,10,170.00,2026-09-14,2026-12-13,1
+PK-0207,Leticia Ortiz Aguilar,leticia.ortiz63@example.org,647-143-455,Bono 5 clases,5,95.00,2026-10-27,2026-12-26,sí
+PK-0208,Cayetana Parra Gutiérrez,cayetana.parra91@example.com,+34 666 587 603,Bono 5 clases,5,95.00,2026-10-21,2026-12-20,1
+PK-0209,Cayetana Parra Gutiérrez,cayetana.parra91@example.com,+34 666 587 603,Bono 10 clases,10,170.00,2026-11-24,2027-02-22,true
+PK-0210,Lucía Ferrer Cano,lucia.ferrer62@example.com,746 68 89 37,Bono 5 clases,5,95.00,2026-07-01,2026-08-30,sí
+PK-0211,Cayetana Cortés Velasco,cayetana.cortes87@example.net,0034672980699,Bono 5 clases,5,95.00,2025-08-14,2025-10-13,sí
+PK-0212,Cayetana Cortés Velasco,cayetana.cortes87@example.net,0034672980699,Bono 10 clases,10,170.00,2025-09-13,2025-12-12,Si
+PK-0213,Cayetana Cortés Velasco,cayetana.cortes87@example.net,0034672980699,Bono 5 clases,5,95.00,2025-11-01,2025-12-31,Si
+PK-0214,Cayetana Cortés Velasco,cayetana.cortes87@example.net,0034672980699,Bono 5 clases,5,95.00,2025-12-04,2026-02-02,1
+PK-0215,Cayetana Cortés Velasco,cayetana.cortes87@example.net,0034672980699,Bono 10 clases,10,170.00,2025-12-24,2026-03-24,sí
+PK-0216,Ana Campos Vázquez,ana.campos7@example.net,+34753755646,Bono 10 clases,10,170.00,2025-10-13,2026-01-11,0
+PK-0217,Ana Campos Vázquez,ana165@example.net,+34753755646,Bono 5 clases,5,95.00,2025-11-26,2026-01-25,false
+PK-0218,Ana Campos Vázquez,ana165@example.net,+34753755646,Bono 10 clases,10,170.00,2025-12-26,2026-03-26,0
+PK-0219,Ana Campos Vázquez,ana165@example.net,+34753755646,Bono 5 clases,5,95.00,2026-02-03,2026-04-04,0
+PK-0220,Ana Campos Vázquez,ana165@example.net,+34753755646,Bono 20 clases,20,300.00,2026-02-26,2026-08-25,0
+PK-0221,Ana Campos Vázquez,ana165@example.net,+34753755646,Bono 5 clases,5,95.00,2026-05-05,2026-07-04,0
+PK-0222,Ana Campos Vázquez,ana165@example.net,+34753755646,Bono 10 clases,10,170.00,2026-06-05,2026-09-03,no
+PK-0223,Ana Campos Vázquez,ana165@example.net,+34753755646,Bono 5 clases,5,95.00,2026-07-12,2026-09-10,0
+PK-0224,Ana Campos Vázquez,ana165@example.net,+34753755646,Bono 10 clases,10,170.00,2026-08-13,2026-11-11,no
+PK-0225,Mónica Sánchez Castillo,monica.sanchez29@example.org,600 33 09 23,Bono 10 clases,10,170.00,2026-01-09,2026-04-09,true
+PK-0226,Mónica Sánchez Castillo,monica.sanchez29@example.org,600 33 09 23,Bono 20 clases,20,300.00,2026-02-11,2026-08-10,Si
+PK-0227,Mónica Sánchez Castillo,monica.sanchez29@example.org,600 33 09 23,Bono 20 clases,20,300.00,2026-05-02,2026-10-29,Si
+PK-0228,Mónica Sánchez Castillo,monica.sanchez29@example.org,600 33 09 23,Bono 5 clases,5,95.00,2026-08-02,2026-10-01,true
+PK-0229,Mónica Sánchez Castillo,monica.sanchez29@example.org,600 33 09 23,Bono 20 clases,20,300.00,2026-09-05,2027-03-04,true
+PK-0230,Mónica Sánchez Castillo,monica.sanchez29@example.org,600 33 09 23,Bono 5 clases,5,95.00,2026-11-07,2027-01-06,true
+PK-0231,Beatriz Campos Esteban,beatriz.campos33@example.net,+34699124190,Bono 10 clases,10,170.00,2026-02-28,2026-05-29,1
+PK-0232,Beatriz Campos Esteban,beatriz.campos33@example.net,+34699124190,Bono 10 clases,10,170.00,2026-04-20,2026-07-19,Si
+PK-0233,Beatriz Campos Esteban,beatriz.campos33@example.net,+34699124190,Bono 5 clases,5,95.00,2026-06-29,2026-08-28,Si
+PK-0234,Beatriz Campos Esteban,beatriz.campos33@example.net,+34699124190,Bono 20 clases,20,300.00,2026-08-03,2027-01-30,true
+PK-0235,Íñigo Méndez Gallardo,inigo.mendez26@example.com,+34 614 919 058,Bono 5 clases,5,95.00,2026-04-04,2026-06-03,no
+PK-0236,Íñigo Méndez Gallardo,inigo.mendez26@example.com,+34 614 919 058,Bono 10 clases,10,170.00,2026-05-20,2026-08-18,false
+PK-0237,Ainhoa Cortés Fernández,ainhoa.cortes54@example.net,665-726-284,Bono 20 clases,20,300.00,2025-01-06,2025-07-05,no
+PK-0238,Ainhoa Cortés Fernández,ainhoa.cortes54@example.net,665-726-284,Bono 5 clases,5,95.00,2025-04-03,2025-06-02,0
+PK-0239,Ainhoa Cortés Fernández,ainhoa.cortes54@example.net,665-726-284,Bono 10 clases,10,170.00,2025-04-24,2025-07-23,false
+PK-0240,Ainhoa Cortés Fernández,ainhoa.cortes54@example.net,665-726-284,Bono 5 clases,5,95.00,2025-06-04,2025-08-03,no
+PK-0241,Ainhoa Cortés Fernández,ainhoa.cortes54@example.net,665-726-284,Bono 20 clases,20,300.00,2025-07-05,2026-01-01,0
+PK-0242,Olivia Campos Márquez,olivia.campos94@example.org,753-147-379,Bono 5 clases,5,95.00,2025-05-29,2025-07-28,0
+PK-0243,Olivia Campos Márquez,olivia.campos94@example.org,753-147-379,Bono 5 clases,5,95.00,2025-07-23,2025-09-21,no
+PK-0244,Olivia Campos Márquez,olivia.campos94@example.org,753-147-379,Bono 5 clases,5,95.00,2025-09-02,2025-11-01,no
+PK-0245,Olivia Campos Márquez,olivia.campos94@example.org,753-147-379,Bono 5 clases,5,95.00,2025-10-04,2025-12-03,0
+PK-0246,Martina Medina Vázquez,martina.medina63@example.com,745 49 48 08,Bono 5 clases,5,95.00,2026-02-10,2026-04-11,true
+PK-0247,Martina Medina Vázquez,martina.medina63@example.com,745 49 48 08,Bono 20 clases,20,300.00,2026-03-22,2026-09-18,true
+PK-0248,Martina Hidalgo Morales,martina.hidalgo89@example.net,0034770143634,Bono 5 clases,5,95.00,2026-10-10,2026-12-09,true
+PK-0249,Martina Hidalgo Morales,martina.hidalgo89@example.net,0034770143634,Bono 10 clases,10,170.00,2026-11-08,2027-02-06,Si
+PK-0250,Lorena Castillo León,lorena.castillo96@example.org,+34757444313,Bono 5 clases,5,95.00,2026-07-27,2026-09-25,1
+PK-0251,Lorena Castillo León,lorena.castillo96@example.org,+34757444313,Bono 10 clases,10,170.00,2026-09-03,2026-12-02,1
+PK-0252,Lorena Castillo León,lorena.castillo96@example.org,+34757444313,Bono 10 clases,10,170.00,2026-12-04,2027-03-04,Si
+PK-0253,Irene Ramos Serrano,irene.ramos95@example.net,+34798941343,Bono 5 clases,5,95.00,2025-10-20,2025-12-19,sí
+PK-0254,Irene Ramos Serrano,irene.ramos95@example.net,+34798941343,Bono 10 clases,10,170.00,2025-11-10,2026-02-08,true
+PK-0255,Irene Ramos Serrano,irene.ramos95@example.net,+34798941343,Bono 20 clases,20,300.00,2025-12-21,2026-06-19,true
+PK-0256,Irene Ramos Serrano,irene.ramos95@example.net,+34798941343,Bono 10 clases,10,170.00,2026-03-03,2026-06-01,Si
+PK-0257,Irene Ramos Serrano,irene.ramos95@example.net,+34798941343,Bono 5 clases,5,95.00,2026-04-14,2026-06-13,Si
+PK-0258,Mónica Álvarez Ortiz,monica.alvarez6@example.com,+34 727 109 477,Bono 10 clases,10,170.00,2024-06-14,2024-09-12,true
+PK-0259,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 10 clases,10,170.00,2024-07-26,2024-10-24,sí
+PK-0260,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2024-08-28,2024-10-27,1
+PK-0261,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2024-09-28,2024-11-27,sí
+PK-0262,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2024-10-21,2024-12-20,1
+PK-0263,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2024-11-09,2025-01-08,true
+PK-0264,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2024-12-13,2025-02-11,sí
+PK-0265,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2025-01-10,2025-03-11,sí
+PK-0266,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2025-02-09,2025-04-10,sí
+PK-0267,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2025-02-25,2025-04-26,1
+PK-0268,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2025-04-02,2025-06-01,true
+PK-0269,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 10 clases,10,170.00,2025-04-22,2025-07-21,Si
+PK-0270,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 10 clases,10,170.00,2025-05-29,2025-08-27,Si
+PK-0271,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2025-07-03,2025-09-01,sí
+PK-0272,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 10 clases,10,170.00,2025-07-24,2025-10-22,Si
+PK-0273,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 10 clases,10,170.00,2025-09-04,2025-12-03,Si
+PK-0274,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2025-10-22,2025-12-21,sí
+PK-0275,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 20 clases,20,300.00,2025-11-11,2026-05-10,1
+PK-0276,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 20 clases,20,300.00,2026-01-14,2026-07-13,Si
+PK-0277,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 10 clases,10,170.00,2026-04-07,2026-07-06,sí
+PK-0278,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2026-05-12,2026-07-11,sí
+PK-0279,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 10 clases,10,170.00,2026-05-31,2026-08-29,Si
+PK-0280,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2026-07-07,2026-09-05,Si
+PK-0281,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2026-07-21,2026-09-19,1
+PK-0282,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2026-08-18,2026-10-17,sí
+PK-0283,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2026-09-15,2026-11-14,sí
+PK-0284,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 10 clases,10,170.00,2026-10-09,2027-01-07,Si
+PK-0285,Mónica Álvarez Ortiz,monica633@example.net,+34 727 109 477,Bono 5 clases,5,95.00,2026-11-21,2027-01-20,Si
+PK-0286,Jaime Fuentes Moreno,jaime.fuentes9@example.net,719 02 29 41,Bono 5 clases,5,95.00,2026-08-07,2026-10-06,Si
+PK-0287,Jaime Fuentes Moreno,jaime.fuentes9@example.net,719 02 29 41,Bono 10 clases,10,170.00,2026-09-12,2026-12-11,sí
+PK-0288,Jaime Fuentes Moreno,jaime.fuentes9@example.net,719 02 29 41,Bono 10 clases,10,170.00,2026-11-17,2027-02-15,Si
+PK-0289,Jaime Fuentes Moreno,jaime.fuentes9@example.net,719 02 29 41,Bono 5 clases,5,95.00,2026-12-08,2027-02-06,sí
+PK-0290,Eva Mora Arias,eva.mora29@example.org,777496499,Bono 10 clases,10,170.00,2025-05-31,2025-08-29,1
+PK-0291,Eva Mora Arias,eva.mora29@example.org,777496499,Bono 10 clases,10,170.00,2025-07-05,2025-10-03,true
+PK-0292,Eva Mora Arias,eva.mora29@example.org,777496499,Bono 10 clases,10,170.00,2025-08-22,2025-11-20,Si
+PK-0293,Eva Mora Arias,eva.mora29@example.org,777496499,Bono 5 clases,5,95.00,2025-10-11,2025-12-10,1
+PK-0294,Eva Mora Arias,eva.mora29@example.org,777496499,Bono 10 clases,10,170.00,2025-10-27,2026-01-25,true
+PK-0295,Eva Mora Arias,eva.mora29@example.org,777496499,Bono 5 clases,5,95.00,2025-11-29,2026-01-28,1
+PK-0296,Eva Mora Arias,eva.mora29@example.org,777496499,Bono 5 clases,5,95.00,2025-12-15,2026-02-13,1
+PK-0297,Eva Mora Arias,eva.mora29@example.org,777496499,Bono 20 clases,20,300.00,2026-01-16,2026-07-15,1
+PK-0298,Beatriz Carmona Serrano,beatriz.carmona34@example.org,+34 623 281 206,Bono 10 clases,10,170.00,2025-03-26,2025-06-24,no
+PK-0299,Beatriz Carmona Serrano,beatriz531@example.org,+34 623 281 206,Bono 10 clases,10,170.00,2025-06-05,2025-09-03,false
+PK-0300,Beatriz Carmona Serrano,beatriz531@example.org,+34 623 281 206,Bono 5 clases,5,95.00,2025-08-31,2025-10-30,0
+PK-0301,Beatriz Carmona Serrano,beatriz531@example.org,+34 623 281 206,Bono 10 clases,10,170.00,2025-10-15,2026-01-13,no
+PK-0302,Paula Molina Rubio,paula.molina91@example.net,713 49 36 18,Bono 10 clases,10,170.00,2026-04-17,2026-07-16,Si
+PK-0303,Paula Molina Rubio,paula.molina91@example.net,713 49 36 18,Bono 10 clases,10,170.00,2026-05-18,2026-08-16,Si
+PK-0304,Paula Molina Rubio,paula.molina91@example.net,713 49 36 18,Bono 5 clases,5,95.00,2026-06-28,2026-08-27,sí
+PK-0305,Paula Molina Rubio,paula.molina91@example.net,713 49 36 18,Bono 10 clases,10,170.00,2026-08-03,2026-11-01,1
+PK-0306,Paula Molina Rubio,paula.molina91@example.net,713 49 36 18,Bono 5 clases,5,95.00,2026-09-03,2026-11-02,true
+PK-0307,Paula Molina Rubio,paula.molina91@example.net,713 49 36 18,Bono 10 clases,10,170.00,2026-10-06,2027-01-04,1
+PK-0308,Paula Molina Rubio,paula.molina91@example.net,713 49 36 18,Bono 10 clases,10,170.00,2026-11-17,2027-02-15,Si
+PK-0309,Paula Molina Rubio,paula.molina91@example.net,713 49 36 18,Bono 10 clases,10,170.00,2026-12-09,2027-03-09,Si
+PK-0310,Rodrigo Alonso Martín,rodrigo.alonso8@example.com,+34799471746,Bono 5 clases,5,95.00,2026-01-23,2026-03-24,sí
+PK-0311,Rodrigo Alonso Martín,rodrigo.alonso8@example.com,+34799471746,Bono 10 clases,10,170.00,2026-02-19,2026-05-20,Si
+PK-0312,Rodrigo Alonso Martín,rodrigo.alonso8@example.com,+34799471746,Bono 10 clases,10,170.00,2026-04-13,2026-07-12,true
+PK-0313,Rodrigo Alonso Martín,rodrigo.alonso8@example.com,+34799471746,Bono 10 clases,10,170.00,2026-05-30,2026-08-28,sí
+PK-0314,Rodrigo Alonso Martín,rodrigo.alonso8@example.com,+34799471746,Bono 5 clases,5,95.00,2026-06-23,2026-08-22,Si
+PK-0315,Rodrigo Alonso Martín,rodrigo.alonso8@example.com,+34799471746,Bono 10 clases,10,170.00,2026-07-06,2026-10-04,true
+PK-0316,Marta Mora Martínez,marta.mora56@example.org,0034794013990,Bono 20 clases,20,300.00,2026-04-01,2026-09-28,0
+PK-0317,Marta Mora Martínez,marta.mora56@example.org,0034794013990,Bono 10 clases,10,170.00,2026-09-05,2026-12-04,false
+PK-0318,Marta Mora Martínez,marta.mora56@example.org,0034794013990,Bono 5 clases,5,95.00,2026-11-11,2027-01-10,false
+PK-0319,Irene Vega Aguilar,irene.vega84@example.net,+34729671756,Bono 10 clases,10,170.00,2026-08-19,2026-11-17,sí
+PK-0320,Irene Vega Aguilar,irene.vega84@example.net,+34729671756,Bono 5 clases,5,95.00,2026-10-23,2026-12-22,1
+PK-0321,Irene Vega Aguilar,irene.vega84@example.net,+34729671756,Bono 10 clases,10,170.00,2026-11-21,2027-02-19,true
+PK-0322,Irene Vega Aguilar,irene.vega84@example.net,+34729671756,Bono 10 clases,10,170.00,2026-12-07,2027-03-07,true
+PK-0323,Alba Garrido Gallego,alba.garrido89@example.net,768071545,Bono 5 clases,5,95.00,2026-09-11,2026-11-10,no
+PK-0324,Noelia García Soto,noelia.garcia70@example.net,703 85 97 70,Bono 20 clases,20,300.00,2026-05-28,2026-11-24,sí
+PK-0325,Noelia García Soto,noelia.garcia70@example.net,703 85 97 70,Bono 5 clases,5,95.00,2026-08-20,2026-10-19,true
+PK-0326,Noelia García Soto,noelia.garcia70@example.net,703 85 97 70,Bono 10 clases,10,170.00,2026-09-13,2026-12-12,Si
+PK-0327,Noelia García Soto,noelia.garcia70@example.net,703 85 97 70,Bono 5 clases,5,95.00,2026-10-19,2026-12-18,sí
+PK-0328,Noelia García Soto,noelia.garcia70@example.net,703 85 97 70,Bono 5 clases,5,95.00,2026-11-05,2027-01-04,sí
+PK-0329,Noelia García Soto,noelia.garcia70@example.net,703 85 97 70,Bono 5 clases,5,95.00,2026-12-01,2027-01-30,true
+PK-0330,Noelia García Soto,noelia.garcia70@example.net,703 85 97 70,Bono 20 clases,20,300.00,2026-12-08,2027-06-06,true
+PK-0331,Andrea Herrera Esteban,andrea.herrera63@example.com,693248086,Bono 5 clases,5,95.00,2026-07-05,2026-09-03,Si
+PK-0332,Andrea Herrera Esteban,andrea.herrera63@example.com,693248086,Bono 5 clases,5,95.00,2026-07-27,2026-09-25,sí
+PK-0333,Andrea Herrera Esteban,andrea.herrera63@example.com,693248086,Bono 10 clases,10,170.00,2026-08-24,2026-11-22,sí
+PK-0334,Andrea Herrera Esteban,andrea.herrera63@example.com,693248086,Bono 10 clases,10,170.00,2026-10-07,2027-01-05,sí
+PK-0335,Andrea Herrera Esteban,andrea.herrera63@example.com,693248086,Bono 10 clases,10,170.00,2026-11-06,2027-02-04,Si
+PK-0336,Andrea Herrera Esteban,andrea.herrera63@example.com,693248086,Bono 10 clases,10,170.00,2026-12-02,2027-03-02,Si
+PK-0337,Elena Campos Muñoz,elena.campos83@example.com,748-467-737,Bono 10 clases,10,170.00,2025-10-07,2026-01-05,1
+PK-0338,Elena Campos Muñoz,elena.campos83@example.com,748-467-737,Bono 5 clases,5,95.00,2025-11-08,2026-01-07,sí
+PK-0339,Elena Campos Muñoz,elena.campos83@example.com,748-467-737,Bono 10 clases,10,170.00,2025-12-10,2026-03-10,Si
+PK-0340,Elena Campos Muñoz,elena.campos83@example.com,748-467-737,Bono 10 clases,10,170.00,2026-01-11,2026-04-11,1
+PK-0341,Elena Campos Muñoz,elena.campos83@example.com,748-467-737,Bono 5 clases,5,95.00,2026-02-15,2026-04-16,Si
+PK-0342,Elena Campos Muñoz,elena.campos83@example.com,748-467-737,Bono 5 clases,5,95.00,2026-03-18,2026-05-17,sí
+PK-0343,Elena Campos Muñoz,elena.campos83@example.com,748-467-737,Bono 10 clases,10,170.00,2026-04-21,2026-07-20,sí
+PK-0344,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 5 clases,5,95.00,2025-09-01,2025-10-31,Si
+PK-0345,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 10 clases,10,170.00,2025-09-29,2025-12-28,sí
+PK-0346,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 5 clases,5,95.00,2025-11-15,2026-01-14,Si
+PK-0347,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 10 clases,10,170.00,2025-11-30,2026-02-28,sí
+PK-0348,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 5 clases,5,95.00,2026-01-05,2026-03-06,1
+PK-0349,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 10 clases,10,170.00,2026-01-27,2026-04-27,Si
+PK-0350,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 10 clases,10,170.00,2026-03-06,2026-06-04,sí
+PK-0351,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 10 clases,10,170.00,2026-04-12,2026-07-11,1
+PK-0352,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 10 clases,10,170.00,2026-05-25,2026-08-23,Si
+PK-0353,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 5 clases,5,95.00,2026-07-11,2026-09-09,sí
+PK-0354,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 10 clases,10,170.00,2026-07-28,2026-10-26,1
+PK-0355,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 10 clases,10,170.00,2026-09-19,2026-12-18,sí
+PK-0356,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 5 clases,5,95.00,2026-10-14,2026-12-13,Si
+PK-0357,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 10 clases,10,170.00,2026-11-15,2027-02-13,true
+PK-0358,Eva Nieto Romero,eva.nieto9@example.net,0034758404499,Bono 20 clases,20,300.00,2026-12-09,2027-06-07,Si
+PK-0359,Mónica Fuentes Castillo,monica.fuentes43@example.org,775339636,Bono 10 clases,10,170.00,2024-07-24,2024-10-22,sí
+PK-0360,Mónica Fuentes Castillo,monica.fuentes43@example.org,775339636,Bono 5 clases,5,95.00,2024-10-01,2024-11-30,true
+PK-0361,Mónica Fuentes Castillo,monica.fuentes43@example.org,775339636,Bono 10 clases,10,170.00,2024-11-03,2025-02-01,1
+PK-0362,Mónica Fuentes Castillo,monica.fuentes43@example.org,775339636,Bono 5 clases,5,95.00,2025-02-01,2025-04-02,1
+PK-0363,Mónica Fuentes Castillo,monica.fuentes43@example.org,775339636,Bono 10 clases,10,170.00,2025-03-21,2025-06-19,Si
+PK-0364,Mónica Fuentes Castillo,monica.fuentes43@example.org,775339636,Bono 10 clases,10,170.00,2025-05-25,2025-08-23,true
+PK-0365,Mónica Fuentes Castillo,monica.fuentes43@example.org,775339636,Bono 10 clases,10,170.00,2025-08-17,2025-11-15,sí
+PK-0366,Mónica Fuentes Castillo,monica.fuentes43@example.org,775339636,Bono 20 clases,20,300.00,2025-10-29,2026-04-27,Si
+PK-0367,Mónica Fuentes Castillo,monica.fuentes43@example.org,775339636,Bono 5 clases,5,95.00,2026-04-13,2026-06-12,Si
+PK-0368,Mónica Fuentes Castillo,monica.fuentes43@example.org,775339636,Bono 5 clases,5,95.00,2026-05-25,2026-07-24,1
+PK-0369,Mónica Fuentes Castillo,monica.fuentes43@example.org,775339636,Bono 5 clases,5,95.00,2026-07-07,2026-09-05,sí
+PK-0370,Mónica Fuentes Castillo,monica.fuentes43@example.org,775339636,Bono 10 clases,10,170.00,2026-08-08,2026-11-06,Si
+PK-0371,Mónica Fuentes Castillo,monica.fuentes43@example.org,775339636,Bono 5 clases,5,95.00,2026-11-03,2027-01-02,sí
+PK-0372,Cayetana Prieto Soto,monica.fuentes43@example.org,702-895-171,Bono 10 clases,10,170.00,2026-10-05,2027-01-03,0
+PK-0373,Cayetana Prieto Soto,monica.fuentes43@example.org,702-895-171,Bono 5 clases,5,95.00,2026-11-28,2027-01-27,no
+PK-0374,Cristina Gallego Pastor,cristina.gallego20@example.com,+34745961586,Bono 5 clases,5,95.00,2025-12-21,2026-02-19,true
+PK-0375,Cristina Gallego Pastor,cristina.gallego20@example.com,+34745961586,Bono 10 clases,10,170.00,2026-01-13,2026-04-13,true
+PK-0376,Cristina Gallego Pastor,cristina.gallego20@example.com,+34745961586,Bono 5 clases,5,95.00,2026-02-26,2026-04-27,sí
+PK-0377,Borja Lorenzo López,cristina.gallego20@example.com,0034643161172,Bono 20 clases,20,300.00,2025-01-31,2025-07-30,Si
+PK-0378,Borja Lorenzo López,cristina.gallego20@example.com,0034643161172,Bono 10 clases,10,170.00,2025-06-20,2025-09-18,1
+PK-0379,Borja Lorenzo López,cristina.gallego20@example.com,0034643161172,Bono 20 clases,20,300.00,2025-08-21,2026-02-17,sí
+PK-0380,Borja Lorenzo López,cristina.gallego20@example.com,0034643161172,Bono 10 clases,10,170.00,2026-01-07,2026-04-07,Si
+PK-0381,Borja Lorenzo López,cristina.gallego20@example.com,0034643161172,Bono 10 clases,10,170.00,2026-03-09,2026-06-07,true
+PK-0382,Borja Lorenzo López,cristina.gallego20@example.com,0034643161172,Bono 5 clases,5,95.00,2026-05-27,2026-07-26,true
+PK-0383,Borja Lorenzo López,cristina.gallego20@example.com,0034643161172,Bono 10 clases,10,170.00,2026-07-06,2026-10-04,1
+PK-0384,Borja Lorenzo López,cristina.gallego20@example.com,0034643161172,Bono 5 clases,5,95.00,2026-09-26,2026-11-25,1
+PK-0385,Borja Lorenzo López,cristina.gallego20@example.com,0034643161172,Bono 5 clases,5,95.00,2026-11-03,2027-01-02,Si
+PK-0386,Silvia Pérez Marín,silvia.perez46@example.net,723869222,Bono 10 clases,10,170.00,2025-08-31,2025-11-29,Si
+PK-0387,Silvia Pérez Marín,silvia.perez46@example.net,723869222,Bono 5 clases,5,95.00,2025-11-09,2026-01-08,1
+PK-0388,Silvia Pérez Marín,silvia.perez46@example.net,723869222,Bono 5 clases,5,95.00,2025-12-07,2026-02-05,sí
+PK-0389,Silvia Pérez Marín,silvia.perez46@example.net,723869222,Bono 5 clases,5,95.00,2026-01-14,2026-03-15,Si
+PK-0390,Silvia Pérez Marín,silvia.perez46@example.net,723869222,Bono 5 clases,5,95.00,2026-02-27,2026-04-28,Si
+PK-0391,Silvia Pérez Marín,silvia.perez46@example.net,723869222,Bono 5 clases,5,95.00,2026-04-04,2026-06-03,1
+PK-0392,Silvia Pérez Marín,silvia.perez46@example.net,723869222,Bono 10 clases,10,170.00,2026-05-20,2026-08-18,Si
+PK-0393,Silvia Pérez Marín,silvia.perez46@example.net,723869222,Bono 10 clases,10,170.00,2026-08-25,2026-11-23,true
+PK-0394,Silvia Pérez Marín,silvia.perez46@example.net,723869222,Bono 5 clases,5,95.00,2026-11-18,2027-01-17,Si
+PK-0395,Inés Caballero Durán,silvia.perez46@example.net,747407482,Bono 10 clases,10,170.00,2026-07-15,2026-10-13,Si
+PK-0396,Inés Caballero Durán,silvia.perez46@example.net,747407482,Bono 10 clases,10,170.00,2026-08-25,2026-11-23,Si
+PK-0397,Inés Caballero Durán,silvia.perez46@example.net,747407482,Bono 20 clases,20,300.00,2026-10-14,2027-04-12,sí
+PK-0398,Sara Sanz Crespo,sara.sanz55@example.org,774-367-136,Bono 5 clases,5,95.00,2025-10-23,2025-12-22,true
+PK-0399,Andrea González Soto,sara.sanz55@example.org,690 97 43 95,Bono 10 clases,10,170.00,2026-09-30,2026-12-29,Si
+PK-0400,Ana Carmona Hernández,ana.carmona81@example.org,+34647095214,Bono 5 clases,5,95.00,2025-03-07,2025-05-06,0
+PK-0401,Ana Lorenzo Lozano,ana.carmona81@example.org,724 74 51 71,Bono 5 clases,5,95.00,2026-02-22,2026-04-23,0
+PK-0402,Ana Lorenzo Lozano,ana.carmona81@example.org,724 74 51 71,Bono 10 clases,10,170.00,2026-03-15,2026-06-13,0
+PK-0403,Ana Lorenzo Lozano,ana.carmona81@example.org,724 74 51 71,Bono 10 clases,10,170.00,2026-04-10,2026-07-09,no
+PK-0404,Ana Lorenzo Lozano,ana.carmona81@example.org,724 74 51 71,Bono 5 clases,5,95.00,2026-05-10,2026-07-09,false
+PK-0405,Ana Lorenzo Lozano,ana.carmona81@example.org,724 74 51 71,Bono 5 clases,5,95.00,2026-06-01,2026-07-31,no
+PK-0406,Ana Lorenzo Lozano,ana.carmona81@example.org,724 74 51 71,Bono 5 clases,5,95.00,2026-06-27,2026-08-26,0
+PK-0407,Ana Lorenzo Lozano,ana.carmona81@example.org,724 74 51 71,Bono 10 clases,10,170.00,2026-07-15,2026-10-13,no
+PK-0408,Ana Lorenzo Lozano,ana.carmona81@example.org,724 74 51 71,Bono 5 clases,5,95.00,2026-09-01,2026-10-31,false
+PK-0409,Ana Lorenzo Lozano,ana.carmona81@example.org,724 74 51 71,Bono 10 clases,10,170.00,2026-09-30,2026-12-29,0
+PK-0410,Ana Lorenzo Lozano,ana.carmona81@example.org,724 74 51 71,Bono 5 clases,5,95.00,2026-11-12,2027-01-11,no
+PK-0411,Pilar Hidalgo Lozano,pilar.hidalgo12@example.net,0034648175496,Bono 5 clases,5,95.00,2024-11-14,2025-01-13,0
+PK-0412,Pilar Hidalgo Lozano,pilar.hidalgo12@example.net,0034648175496,Bono 10 clases,10,170.00,2024-12-17,2025-03-17,0
+PK-0413,Pilar Hidalgo Lozano,pilar.hidalgo12@example.net,0034648175496,Bono 5 clases,5,95.00,2025-02-20,2025-04-21,0
+PK-0414,Pilar Hidalgo Lozano,pilar.hidalgo12@example.net,0034648175496,Bono 20 clases,20,300.00,2025-04-22,2025-10-19,no
+PK-0415,Pilar Hidalgo Lozano,pilar.hidalgo12@example.net,0034648175496,Bono 10 clases,10,170.00,2025-09-10,2025-12-09,no
+PK-0416,Pilar Hidalgo Lozano,pilar.hidalgo12@example.net,0034648175496,Bono 5 clases,5,95.00,2025-11-24,2026-01-23,false
+PK-0417,Pilar Hidalgo Lozano,pilar.hidalgo12@example.net,0034648175496,Bono 5 clases,5,95.00,2026-01-08,2026-03-09,false
+PK-0418,Pilar Hidalgo Lozano,pilar.hidalgo12@example.net,0034648175496,Bono 5 clases,5,95.00,2026-02-19,2026-04-20,no
+PK-0419,Pilar Hidalgo Lozano,pilar.hidalgo12@example.net,0034648175496,Bono 10 clases,10,170.00,2026-03-22,2026-06-20,no
+PK-0420,Pilar Hidalgo Lozano,pilar.hidalgo12@example.net,0034648175496,Bono 5 clases,5,95.00,2026-06-07,2026-08-06,false
+PK-0421,Patricia Vega Rodríguez,pilar.hidalgo12@example.net,793174612,Bono 5 clases,5,95.00,2025-11-24,2026-01-23,0
+PK-0422,Martina Moreno Hernández,martina.moreno31@example.org,0034667586926,Bono 10 clases,10,170.00,2026-03-17,2026-06-15,sí
+PK-0423,Mercedes Ortiz López,martina.moreno31@example.org,677351585,Bono 5 clases,5,95.00,2026-04-09,2026-06-08,true
+PK-0424,Mercedes Ortiz López,martina.moreno31@example.org,677351585,Bono 5 clases,5,95.00,2026-05-23,2026-07-22,sí
+PK-0425,Mercedes Ortiz López,martina.moreno31@example.org,677351585,Bono 5 clases,5,95.00,2026-07-04,2026-09-02,Si
+PK-0426,Mercedes Ortiz López,martina.moreno31@example.org,677351585,Bono 5 clases,5,95.00,2026-08-21,2026-10-20,sí
+PK-0427,Mercedes Ortiz López,martina.moreno31@example.org,677351585,Bono 5 clases,5,95.00,2026-10-05,2026-12-04,sí
+PK-0428,Mercedes Ortiz López,martina.moreno31@example.org,677351585,Bono 10 clases,10,170.00,2026-11-11,2027-02-09,1
+PK-0429,Elena Cabrera Ruiz,elena.cabrera85@example.com,605 32 93 18,Bono 5 clases,5,95.00,2024-11-14,2025-01-13,Si
+PK-0430,Elena Cabrera Ruiz,elena.cabrera85@example.com,605 32 93 18,Bono 10 clases,10,170.00,2024-12-31,2025-03-31,1
+PK-0431,Elena Cabrera Ruiz,elena.cabrera85@example.com,605 32 93 18,Bono 5 clases,5,95.00,2025-03-01,2025-04-30,Si
+PK-0432,Elena Cabrera Ruiz,elena.cabrera85@example.com,605 32 93 18,Bono 5 clases,5,95.00,2025-04-16,2025-06-15,1
+PK-0433,Elena Cabrera Ruiz,elena.cabrera85@example.com,605 32 93 18,Bono 10 clases,10,170.00,2025-05-20,2025-08-18,1
+PK-0434,Elena Cabrera Ruiz,elena.cabrera85@example.com,605 32 93 18,Bono 5 clases,5,95.00,2025-08-20,2025-10-19,true
+PK-0435,Elena Cabrera Ruiz,elena.cabrera85@example.com,605 32 93 18,Bono 5 clases,5,95.00,2025-09-27,2025-11-26,Si
+PK-0436,Elena Cabrera Ruiz,elena.cabrera85@example.com,605 32 93 18,Bono 10 clases,10,170.00,2025-11-02,2026-01-31,sí
+PK-0437,Patricia Garrido Alonso,elena.cabrera85@example.com,722842102,Bono 5 clases,5,95.00,2024-09-21,2024-11-20,true
+PK-0438,Patricia Garrido Alonso,elena.cabrera85@example.com,722842102,Bono 5 clases,5,95.00,2024-10-30,2024-12-29,true
+PK-0439,Patricia Garrido Alonso,elena.cabrera85@example.com,722842102,Bono 5 clases,5,95.00,2024-12-09,2025-02-07,true
