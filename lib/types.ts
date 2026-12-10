@@ -1,4 +1,4 @@
-// Fila de la vista v_contact_metrics (atributos calculados, nunca tecleados)
+// A row of the v_contact_metrics view (computed attributes, never typed by hand)
 export type ContactMetrics = {
   contact_id: number;
   first_name: string | null;
@@ -34,18 +34,18 @@ export type ContactMetrics = {
 };
 
 export const STAGE_LABEL: Record<string, string> = {
-  lead: "Lead (pidió prueba)",
-  cafe_only: "Solo cafetería",
-  active_pack: "Bono activo",
-  lapsed: "Inactiva (bono caducado)",
+  lead: "Lead (requested trial)",
+  cafe_only: "Café only",
+  active_pack: "Active pack",
+  lapsed: "Lapsed (pack expired)",
 };
 
 export const SOURCE_LABEL: Record<string, string> = {
-  bookings: "App · reservas",
-  packs: "App · bonos",
-  cafe: "Caja cafetería",
-  trial: "Formulario prueba",
+  bookings: "App · bookings",
+  packs: "App · packs",
+  cafe: "Café till",
+  trial: "Trial form",
 };
 
 export const fullName = (c: { first_name: string | null; last_name: string | null }) =>
-  [c.first_name, c.last_name].filter(Boolean).join(" ") || "(sin nombre)";
+  [c.first_name, c.last_name].filter(Boolean).join(" ") || "(no name)";

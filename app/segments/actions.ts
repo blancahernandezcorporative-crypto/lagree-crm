@@ -31,8 +31,8 @@ export async function previewSegment(input: unknown): Promise<{ count: number; r
 export async function saveSegment(name: string, description: string, input: unknown): Promise<{ ok: boolean; id?: number; error?: string }> {
   try {
     const criteria = cleanCriteria(input);
-    if (!name.trim()) return { ok: false, error: "Pon un nombre al segmento." };
-    // Se guarda la REGLA, no las personas.
+    if (!name.trim()) return { ok: false, error: "Give the segment a name." };
+    // The RULE is saved, not the people.
     const { data, error } = await db().from("segment")
       .insert({ name: name.trim().slice(0, 120), description: description.trim().slice(0, 500) || null, criteria })
       .select("segment_id").single();

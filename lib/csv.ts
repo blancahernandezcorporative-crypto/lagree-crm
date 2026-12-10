@@ -1,6 +1,6 @@
-// Lector de CSV mínimo (RFC 4180): comas, comillas dobles y saltos de línea.
-// Devuelve cada fila como objeto { columna: valor }. Una celda vacía llega como
-// null: así se guarda "tal como llegó" (vacía), sin inventar nada.
+// Minimal CSV reader (RFC 4180): commas, double quotes and line breaks.
+// Returns each row as { column: value }. An empty cell becomes null, so it is
+// stored exactly as it arrived (empty), without inventing anything.
 export function parseCsv(text: string): Record<string, string | null>[] {
   const rows: string[][] = [];
   let field = "";

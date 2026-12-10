@@ -2,32 +2,32 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { fmtDate, fmtEur, fmtInt } from "@/lib/format";
+import { fmtDate, fmtDateTime, fmtEur, fmtInt } from "@/lib/format";
 import { fullName, SOURCE_LABEL, type ContactMetrics } from "@/lib/types";
 import { ConsentBadge, StageBadge } from "@/components/Badges";
 
-export const metadata = { title: "Ficha de contacto · Lagree CRM" };
+export const metadata = { title: "Contact · Lagree CRM" };
 
 const TYPE_LABEL: Record<string, string> = {
-  class_attended: "Clase (asistió)",
-  class_no_show: "Clase (no vino)",
-  class_cancelled: "Clase (cancelada)",
-  pack_purchase: "Compra de bono",
-  cafe_purchase: "Cafetería",
-  trial_request: "Pidió clase de prueba",
-  trial_attended: "Fue a la clase de prueba",
+  class_attended: "Class (attended)",
+  class_no_show: "Class (no-show)",
+  class_cancelled: "Class (cancelled)",
+  pack_purchase: "Pack purchase",
+  cafe_purchase: "Café",
+  trial_request: "Requested a trial class",
+  trial_attended: "Attended the trial class",
 };
 
 const METHOD_LABEL: Record<string, string> = {
-  p1_email: "P1 · mismo email",
-  p2_phone: "P2 · mismo móvil",
-  p3_phone_diff_email: "P3 · mismo móvil, otro email (marcado)",
-  p4_new_pending_review: "P4 · creado, mismo email que otro (revisión)",
-  p5_new_pending_review: "P5 · creado, mismo nombre que otro (revisión)",
-  p6_new: "P6 · primera aparición (creó el contacto)",
+  p1_email: "P1 · same email",
+  p2_phone: "P2 · same mobile",
+  p3_phone_diff_email: "P3 · same mobile, other email (flagged)",
+  p4_new_pending_review: "P4 · created, same email as another contact (review)",
+  p5_new_pending_review: "P5 · created, same name as another contact (review)",
+  p6_new: "P6 · first appearance (created the contact)",
 };
 
-// Cómo se ve cada fuente "tal cual llegó": tabla, clave y campos de identidad
+// What each source looks like "as it arrived": table, key and identity fields
 const RAW = {
   bookings: { table: "source_bookings", key: "booking_id", cols: "booking_id,name,email,mobile" },
   packs: { table: "source_packs", key: "purchase_id", cols: "purchase_id,name,email,mobile,marketing_ok" },
@@ -57,7 +57,7 @@ async function ContactDetail({ params }: { params: Promise<{ id: string }> }) {
 
   const { data: c } = await supabase.from("v_contact_metrics").select("*").eq("contact_id", id).maybeSingle<ContactMetrics>();
   if (!c) {
-    // Identificador "muerto" por una fusión: se resuelve al superviviente.
+    // An identifier that "died" in a merge resolves to the survivor.
     const { data: dead } = await supabase.from("contact").select("merged_into").eq("contact_id", id).maybeSingle();
     if (dead?.merged_into) redirect(`/contacts/${dead.merged_into}?from=${id}`);
     notFound();
@@ -71,7 +71,7 @@ async function ContactDetail({ params }: { params: Promise<{ id: string }> }) {
     supabase.from("review_queue").select("*").or(`contact_id_a.eq.${id},contact_id_b.eq.${id}`),
   ]);
 
-  // Filas de origen tal como llegaron, agrupadas por la forma en que identificaban a la persona.
+  // Source rows as they arrived, grouped by the way they identified the person.
   const linkRows = (links ?? []) as Link_[];
   const groups = new Map<string, { source: string; identity: Record<string, string | null>; methods: Set<string>; n: number; flagged: boolean }>();
   for (const [source, cfg] of Object.entries(RAW) as [keyof typeof RAW, (typeof RAW)[keyof typeof RAW]][]) {
@@ -104,48 +104,48 @@ async function ContactDetail({ params }: { params: Promise<{ id: string }> }) {
 
       {pendingReviews.length > 0 && (
         <p className="mt-3 rounded border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          Este contacto tiene {pendingReviews.length} posible(s) duplicado(s) pendiente(s) de revisión.{" "}
-          <Link href="/review" className="underline">Ver cola de revisión</Link>
+          This contact has {pendingReviews.length} possible duplicate(s) pending review.{" "}
+          <Link href="/review" className="underline">Open the review queue</Link>
         </p>
       )}
 
       <section className="mt-6 grid gap-6 rounded border border-neutral-200 p-5 sm:grid-cols-2 lg:grid-cols-4">
-        <Field label="Email (normalizado)">{c.email_norm ?? "—"}</Field>
-        <Field label="Móvil (normalizado)">{c.phone_norm ?? "—"}</Field>
+        <Field label="Email (normalised)">{c.email_norm ?? "—"}</Field>
+        <Field label="Mobile (normalised)">{c.phone_norm ?? "—"}</Field>
         <Field label="Instagram">{c.instagram ?? "—"}</Field>
-        <Field label="Fuentes">{c.sources}</Field>
-        <Field label="Consentimiento">
-          {c.consent_email ? "Sí" : "No"}{c.consent_source ? ` · vía ${SOURCE_LABEL[c.consent_source] ?? c.consent_source}` : ""}
+        <Field label="Sources">{c.sources}</Field>
+        <Field label="Consent">
+          {c.consent_email ? "Yes" : "No"}{c.consent_source ? ` · via ${SOURCE_LABEL[c.consent_source] ?? c.consent_source}` : ""}
           {c.consent_date ? ` · ${fmtDate(c.consent_date)}` : ""}
         </Field>
-        <Field label="Primera vez visto">{fmtDate(c.first_seen_at)} · {c.acquisition_source ? SOURCE_LABEL[c.acquisition_source] : "—"}</Field>
-        <Field label="Última actividad">{fmtDate(c.last_interaction_at)}{c.days_since_last_interaction != null ? ` · hace ${fmtInt(c.days_since_last_interaction)} días` : ""}</Field>
-        <Field label="Hora habitual de clase">{c.preferred_hour != null ? `${c.preferred_hour}:00` : "—"}</Field>
+        <Field label="First seen">{fmtDate(c.first_seen_at)} · {c.acquisition_source ? SOURCE_LABEL[c.acquisition_source] : "—"}</Field>
+        <Field label="Last activity">{fmtDate(c.last_interaction_at)}{c.days_since_last_interaction != null ? ` · ${fmtInt(c.days_since_last_interaction)} days ago` : ""}</Field>
+        <Field label="Usual class time">{c.preferred_hour != null ? `${c.preferred_hour}:00` : "—"}</Field>
       </section>
 
-      <h2 className="mt-8 text-lg font-semibold">Atributos calculados</h2>
-      <p className="text-xs text-neutral-500">Calculados desde las interacciones; ninguno se escribe a mano.</p>
+      <h2 className="mt-8 text-lg font-semibold">Computed attributes</h2>
+      <p className="text-xs text-neutral-500">Computed from interactions; none of them is typed by hand.</p>
       <section className="mt-3 grid gap-6 sm:grid-cols-3 lg:grid-cols-6">
-        <Field label="Clases asistidas">{fmtInt(c.classes_attended)}</Field>
-        <Field label="Clases últimos 30 días">{fmtInt(c.classes_last_30d)}</Field>
-        <Field label="Visitas a la cafetería">{fmtInt(c.cafe_visits)}</Field>
-        <Field label="Gasto en bonos">{fmtEur(c.spend_packs)}</Field>
-        <Field label="Gasto en cafetería">{fmtEur(c.spend_cafe)}</Field>
-        <Field label="Gasto total">{fmtEur(c.spend_total)}</Field>
+        <Field label="Classes attended">{fmtInt(c.classes_attended)}</Field>
+        <Field label="Classes, last 30 days">{fmtInt(c.classes_last_30d)}</Field>
+        <Field label="Café visits">{fmtInt(c.cafe_visits)}</Field>
+        <Field label="Spend on packs">{fmtEur(c.spend_packs)}</Field>
+        <Field label="Spend at the café">{fmtEur(c.spend_cafe)}</Field>
+        <Field label="Total spend">{fmtEur(c.spend_total)}</Field>
       </section>
 
       {(packs ?? []).length > 0 && (
         <>
-          <h2 className="mt-8 text-lg font-semibold">Bonos</h2>
+          <h2 className="mt-8 text-lg font-semibold">Class packs</h2>
           <table className="mt-2 w-full text-sm">
-            <thead className="text-left text-neutral-500"><tr><th className="py-2">Bono</th><th className="py-2">Comprado</th><th className="py-2">Caduca</th><th className="py-2 text-right">Usadas</th><th className="py-2 text-right">Quedan</th><th className="py-2 text-right">Precio</th><th className="py-2 text-right">Estado</th></tr></thead>
+            <thead className="text-left text-neutral-500"><tr><th className="py-2">Pack</th><th className="py-2">Bought</th><th className="py-2">Expires</th><th className="py-2 text-right">Used</th><th className="py-2 text-right">Left</th><th className="py-2 text-right">Price</th><th className="py-2 text-right">Status</th></tr></thead>
             <tbody>
               {(packs as PackStatus[]).map((p) => (
                 <tr key={p.pack_id} className="border-t border-neutral-100">
                   <td className="py-2">{p.pack_type}</td><td className="py-2">{fmtDate(p.purchased_at)}</td><td className="py-2">{fmtDate(p.expires_at)}</td>
                   <td className="py-2 text-right tabular-nums">{p.classes_used}</td><td className="py-2 text-right tabular-nums">{p.classes_remaining}</td>
                   <td className="py-2 text-right tabular-nums">{fmtEur(p.price_eur)}</td>
-                  <td className="py-2 text-right">{p.is_active ? <span className="text-emerald-700">En vigor</span> : <span className="text-neutral-500">Terminado</span>}</td>
+                  <td className="py-2 text-right">{p.is_active ? <span className="text-emerald-700">Active</span> : <span className="text-neutral-500">Finished</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -153,20 +153,20 @@ async function ContactDetail({ params }: { params: Promise<{ id: string }> }) {
         </>
       )}
 
-      <h2 className="mt-8 text-lg font-semibold">Filas de origen resueltas en esta persona</h2>
+      <h2 className="mt-8 text-lg font-semibold">Source rows resolved into this person</h2>
       <p className="text-xs text-neutral-500">
-        Cómo la conocía cada sistema, tal cual llegó (sin limpiar), y qué pasada de la regla la unió a este contacto.
-        {linkRows.length} filas en total.
+        How each system knew this person, exactly as it arrived (uncleaned), and which pass of the rule linked it to this contact.
+        {linkRows.length} rows in total.
       </p>
       <table className="mt-2 w-full text-sm">
-        <thead className="text-left text-neutral-500"><tr><th className="py-2 pr-3">Fuente</th><th className="py-2 pr-3">Cómo llegó</th><th className="py-2 pr-3">Regla</th><th className="py-2 text-right">Filas</th></tr></thead>
+        <thead className="text-left text-neutral-500"><tr><th className="py-2 pr-3">Source</th><th className="py-2 pr-3">As it arrived</th><th className="py-2 pr-3">Rule</th><th className="py-2 text-right">Rows</th></tr></thead>
         <tbody>
           {sourceGroups.map((g, i) => (
             <tr key={i} className="border-t border-neutral-100 align-top">
               <td className="py-2 pr-3 whitespace-nowrap">{SOURCE_LABEL[g.source]}</td>
               <td className="py-2 pr-3 font-mono text-xs">
                 {Object.entries(g.identity).map(([k, v]) => (
-                  <div key={k}><span className="text-neutral-400">{k}:</span> {v === null ? <span className="text-neutral-400">(vacío)</span> : `"${v}"`}</div>
+                  <div key={k}><span className="text-neutral-400">{k}:</span> {v === null ? <span className="text-neutral-400">(empty)</span> : `"${v}"`}</div>
                 ))}
               </td>
               <td className="py-2 pr-3 text-xs">{[...g.methods].map((m) => METHOD_LABEL[m] ?? m).join(", ")}{g.flagged && <span className="ml-1 text-amber-700">⚑</span>}</td>
@@ -176,17 +176,17 @@ async function ContactDetail({ params }: { params: Promise<{ id: string }> }) {
         </tbody>
       </table>
 
-      <h2 className="mt-8 text-lg font-semibold">Actividad (todas las fuentes)</h2>
+      <h2 className="mt-8 text-lg font-semibold">Activity (all sources)</h2>
       <p className="text-xs text-neutral-500">
-        {fmtInt(nInteractions ?? 0)} interacciones{(nInteractions ?? 0) > 150 ? " · se muestran las 150 más recientes" : ""}.
+        {fmtInt(nInteractions ?? 0)} interactions{(nInteractions ?? 0) > 150 ? " · showing the 150 most recent" : ""}.
       </p>
       <table className="mt-2 w-full text-sm">
-        <thead className="text-left text-neutral-500"><tr><th className="py-2 pr-3">Fecha</th><th className="py-2 pr-3">Qué</th><th className="py-2 pr-3">Fuente</th><th className="py-2 text-right">Importe</th></tr></thead>
+        <thead className="text-left text-neutral-500"><tr><th className="py-2 pr-3">Date</th><th className="py-2 pr-3">What</th><th className="py-2 pr-3">Source</th><th className="py-2 text-right">Amount</th></tr></thead>
         <tbody>
           {((interactions ?? []) as Interaction[]).map((i) => (
             <tr key={i.interaction_id} className="border-t border-neutral-100">
               <td className="py-1.5 pr-3 tabular-nums whitespace-nowrap">
-                {new Intl.DateTimeFormat("es-ES", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Madrid" }).format(new Date(i.occurred_at))}
+                {fmtDateTime(i.occurred_at)}
               </td>
               <td className="py-1.5 pr-3">{TYPE_LABEL[i.type] ?? i.type}</td>
               <td className="py-1.5 pr-3 text-xs text-neutral-600">{SOURCE_LABEL[i.source_name]} <span className="font-mono text-neutral-400">{i.source_row_id}</span></td>
@@ -204,7 +204,7 @@ async function MergedNotice({ searchParams }: { searchParams: Promise<{ [k: stri
   if (typeof from !== "string") return null;
   return (
     <p className="mb-4 rounded border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900">
-      El contacto {from} se fusionó con este. Su identificador sigue existiendo y apunta aquí, por eso el enlace antiguo sigue funcionando.
+      Contact {from} was merged into this one. Its identifier still exists and points here, which is why the old link still works.
     </p>
   );
 }
@@ -212,10 +212,10 @@ async function MergedNotice({ searchParams }: { searchParams: Promise<{ [k: stri
 export default function ContactPage(props: PageProps<"/contacts/[id]">) {
   return (
     <main className="mx-auto w-full max-w-6xl px-6 py-10">
-      <Link href="/contacts" className="text-sm text-neutral-500 hover:underline">← Contactos</Link>
+      <Link href="/contacts" className="text-sm text-neutral-500 hover:underline">← Contacts</Link>
       <div className="mt-4">
         <Suspense fallback={null}><MergedNotice searchParams={props.searchParams} /></Suspense>
-        <Suspense fallback={<p className="text-sm text-neutral-500">Cargando…</p>}>
+        <Suspense fallback={<p className="text-sm text-neutral-500">Loading…</p>}>
           <ContactDetail params={props.params} />
         </Suspense>
       </div>

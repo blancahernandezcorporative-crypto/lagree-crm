@@ -6,36 +6,36 @@ import { fmtDate, fmtEur, fmtInt } from "@/lib/format";
 import { fullName, STAGE_LABEL, type ContactMetrics } from "@/lib/types";
 import { mergePair, rejectPair } from "./actions";
 
-export const metadata = { title: "Revisión de duplicados · Lagree CRM" };
+export const metadata = { title: "Duplicate review · Lagree CRM" };
 
 type Review = { review_id: number; contact_id_a: number; contact_id_b: number; reason: string; status: string; created_at: string };
 
 const REASON: Record<string, { title: string; hint: string }> = {
   p4_same_email_diff_phone: {
-    title: "Mismo email, móviles distintos",
-    hint: "Suele ser una pareja o una familia que comparte email. Si los nombres son distintos, casi seguro son dos personas.",
+    title: "Same email, different mobiles",
+    hint: "Usually a couple or a family sharing an email. If the names differ, they are almost certainly two people.",
   },
   p5_same_name: {
-    title: "Solo coincide el nombre",
-    hint: "Puede ser la misma persona con otro email o dos personas que se llaman igual. Sin otro dato en común, la regla no se arriesga.",
+    title: "Only the name matches",
+    hint: "It may be the same person with another email, or two people with the same name. With nothing else in common, the rule does not take the risk.",
   },
 };
 
 function Side({ c }: { c: ContactMetrics | undefined }) {
-  if (!c) return <div className="text-sm text-neutral-400">(contacto no disponible)</div>;
+  if (!c) return <div className="text-sm text-neutral-400">(contact not available)</div>;
   return (
     <div className="text-sm">
       <Link href={`/contacts/${c.contact_id}`} className="font-medium hover:underline">{fullName(c)}</Link>
       <span className="ml-2 font-mono text-xs text-neutral-500">#{c.contact_id}</span>
       <dl className="mt-2 grid grid-cols-[7rem_1fr] gap-x-2 gap-y-0.5 text-xs">
         <dt className="text-neutral-500">Email</dt><dd>{c.email_norm ?? "—"}</dd>
-        <dt className="text-neutral-500">Móvil</dt><dd>{c.phone_norm ?? "—"}</dd>
+        <dt className="text-neutral-500">Mobile</dt><dd>{c.phone_norm ?? "—"}</dd>
         <dt className="text-neutral-500">Instagram</dt><dd>{c.instagram ?? "—"}</dd>
-        <dt className="text-neutral-500">Etapa</dt><dd>{STAGE_LABEL[c.lifecycle_stage]}</dd>
-        <dt className="text-neutral-500">Fuentes</dt><dd>{c.sources}</dd>
-        <dt className="text-neutral-500">Visto por 1.ª vez</dt><dd>{fmtDate(c.first_seen_at)}</dd>
-        <dt className="text-neutral-500">Clases · café</dt><dd>{fmtInt(c.classes_attended)} · {fmtInt(c.cafe_visits)}</dd>
-        <dt className="text-neutral-500">Gasto</dt><dd>{fmtEur(c.spend_total)}</dd>
+        <dt className="text-neutral-500">Stage</dt><dd>{STAGE_LABEL[c.lifecycle_stage]}</dd>
+        <dt className="text-neutral-500">Sources</dt><dd>{c.sources}</dd>
+        <dt className="text-neutral-500">First seen</dt><dd>{fmtDate(c.first_seen_at)}</dd>
+        <dt className="text-neutral-500">Classes · café</dt><dd>{fmtInt(c.classes_attended)} · {fmtInt(c.cafe_visits)}</dd>
+        <dt className="text-neutral-500">Spend</dt><dd>{fmtEur(c.spend_total)}</dd>
       </dl>
     </div>
   );
@@ -57,7 +57,7 @@ async function Queue() {
 
   return (
     <>
-      <p className="text-sm text-neutral-600">{fmtInt(pending.length)} pendientes · {fmtInt(done.length)} resueltos</p>
+      <p className="text-sm text-neutral-600">{fmtInt(pending.length)} pending · {fmtInt(done.length)} resolved</p>
       <div className="mt-4 space-y-4">
         {pending.map((r) => (
           <section key={r.review_id} className="rounded border border-neutral-200 p-5">
@@ -70,11 +70,11 @@ async function Queue() {
             <div className="mt-4 flex gap-3">
               <form action={mergePair}>
                 <input type="hidden" name="a" value={r.contact_id_a} /><input type="hidden" name="b" value={r.contact_id_b} />
-                <button className="rounded bg-neutral-900 px-3 py-1.5 text-sm text-white">Es la misma persona: fusionar</button>
+                <button className="rounded bg-neutral-900 px-3 py-1.5 text-sm text-white">Same person: merge</button>
               </form>
               <form action={rejectPair}>
                 <input type="hidden" name="review_id" value={r.review_id} />
-                <button className="rounded border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-100">Son personas distintas</button>
+                <button className="rounded border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-100">Different people</button>
               </form>
             </div>
           </section>
@@ -83,15 +83,15 @@ async function Queue() {
 
       {done.length > 0 && (
         <>
-          <h2 className="mt-10 text-lg font-semibold">Resueltos</h2>
+          <h2 className="mt-10 text-lg font-semibold">Resolved</h2>
           <table className="mt-2 w-full text-sm">
-            <thead className="text-left text-neutral-500"><tr><th className="py-2">Motivo</th><th className="py-2">Contactos</th><th className="py-2">Decisión</th></tr></thead>
+            <thead className="text-left text-neutral-500"><tr><th className="py-2">Reason</th><th className="py-2">Contacts</th><th className="py-2">Decision</th></tr></thead>
             <tbody>
               {done.map((r) => (
                 <tr key={r.review_id} className="border-t border-neutral-100">
                   <td className="py-2">{REASON[r.reason]?.title ?? r.reason}</td>
-                  <td className="py-2"><Link className="hover:underline" href={`/contacts/${r.contact_id_a}`}>#{r.contact_id_a}</Link> y <Link className="hover:underline" href={`/contacts/${r.contact_id_b}`}>#{r.contact_id_b}</Link></td>
-                  <td className="py-2">{r.status === "merged" ? `Fusionados en #${Math.min(r.contact_id_a, r.contact_id_b)}` : "Personas distintas"}</td>
+                  <td className="py-2"><Link className="hover:underline" href={`/contacts/${r.contact_id_a}`}>#{r.contact_id_a}</Link> and <Link className="hover:underline" href={`/contacts/${r.contact_id_b}`}>#{r.contact_id_b}</Link></td>
+                  <td className="py-2">{r.status === "merged" ? `Merged into #${Math.min(r.contact_id_a, r.contact_id_b)}` : "Different people"}</td>
                 </tr>
               ))}
             </tbody>
@@ -105,15 +105,15 @@ async function Queue() {
 export default function ReviewPage() {
   return (
     <main className="mx-auto w-full max-w-5xl px-6 py-10">
-      <h1 className="text-2xl font-semibold">Revisión de posibles duplicados</h1>
+      <h1 className="text-2xl font-semibold">Review of possible duplicates</h1>
       <p className="mt-2 max-w-3xl text-sm text-neutral-600">
-        Las pasadas 4 y 5 de la regla no fusionan nunca de forma automática: fusionar mal destruye datos. Mandan aquí
-        los casos dudosos para que decida una persona. Al fusionar, sobrevive el contacto más antiguo y el otro queda
-        apuntando a él, así que su identificador sigue funcionando. Todo se puede deshacer reconstruyendo desde las fuentes
-        en <Link href="/admin" className="underline">Carga de datos</Link>.
+        Passes 4 and 5 of the rule never merge automatically: a wrong merge destroys data. They send doubtful cases
+        here so that a person decides. When merging, the oldest contact survives and the other one points to it, so its
+        identifier keeps working. Everything can be undone by rebuilding from the sources in{" "}
+        <Link href="/admin" className="underline">Data loading</Link>.
       </p>
       <div className="mt-6">
-        <Suspense fallback={<p className="text-sm text-neutral-500">Cargando…</p>}>
+        <Suspense fallback={<p className="text-sm text-neutral-500">Loading…</p>}>
           <Queue />
         </Suspense>
       </div>

@@ -14,10 +14,10 @@ export function StageBadge({ stage }: { stage: string }) {
   );
 }
 
-// El consentimiento siempre visible: qué se le puede enviar y por qué canal.
+// Consent is always visible: what this person can be sent, and on which channel.
 export function ConsentBadge({ canEmail, canWhatsapp }: { canEmail: boolean; canWhatsapp: boolean }) {
   if (!canEmail && !canWhatsapp) {
-    return <span className="inline-block rounded border border-red-200 bg-red-50 px-2 py-0.5 text-xs text-red-800">No contactable</span>;
+    return <span className="inline-block rounded border border-red-200 bg-red-50 px-2 py-0.5 text-xs text-red-800">Not contactable</span>;
   }
   return (
     <span className="inline-flex gap-1">

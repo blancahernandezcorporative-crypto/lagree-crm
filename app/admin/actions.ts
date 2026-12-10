@@ -6,8 +6,8 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { parseCsv } from "@/lib/csv";
 
-// Cada CSV de /data va a su tabla de origen, tal cual. Si una fila ya existe
-// (mismo identificador de origen), se ignora: cargar dos veces no duplica nada.
+// Each CSV in /data goes into its source table as it is. If a row already exists
+// (same source identifier) it is ignored: loading twice duplicates nothing.
 const SOURCES = [
   { file: "bookings.csv", table: "source_bookings", key: "booking_id" },
   { file: "packs.csv", table: "source_packs", key: "purchase_id" },
@@ -16,6 +16,9 @@ const SOURCES = [
 ] as const;
 
 export type LoadResult = { ok: boolean; lines: string[] };
+
+type Step = { step: string; rows_processed: number };
+const stepLines = (data: unknown) => (data as Step[]).map((r) => `${r.step}: ${r.rows_processed} rows`);
 
 export async function loadSources(): Promise<LoadResult> {
   const lines: string[] = [];
@@ -32,7 +35,7 @@ export async function loadSources(): Promise<LoadResult> {
       }
       const { count, error } = await supabase.from(s.table).select("*", { count: "exact", head: true });
       if (error) throw new Error(`${s.table}: ${error.message}`);
-      lines.push(`${s.file}: ${rows.length} filas leídas → ${count} filas en ${s.table} (las repetidas se descartan)`);
+      lines.push(`${s.file}: ${rows.length} rows read → ${count} rows in ${s.table} (repeated rows are discarded)`);
     }
     revalidatePath("/", "layout");
     return { ok: true, lines };
@@ -46,10 +49,7 @@ export async function runResolution(): Promise<LoadResult> {
     const { data, error } = await db().rpc("resolve_identities");
     if (error) return { ok: false, lines: [`Error: ${error.message}`] };
     revalidatePath("/", "layout");
-    return {
-      ok: true,
-      lines: (data as { step: string; rows_processed: number }[]).map((r) => `${r.step}: ${r.rows_processed} filas`),
-    };
+    return { ok: true, lines: stepLines(data) };
   } catch (e) {
     return { ok: false, lines: [`Error: ${(e as Error).message}`] };
   }
@@ -60,11 +60,7 @@ export async function rebuildAll(): Promise<LoadResult> {
     const { data, error } = await db().rpc("reset_crm");
     if (error) return { ok: false, lines: [`Error: ${error.message}`] };
     revalidatePath("/", "layout");
-    return {
-      ok: true,
-      lines: ["Contactos, enlaces, interacciones y revisión borrados y recalculados desde las fuentes:",
-        ...(data as { step: string; rows_processed: number }[]).map((r) => `${r.step}: ${r.rows_processed} filas`)],
-    };
+    return { ok: true, lines: ["Contacts, links, interactions and reviews deleted and recomputed from the sources:", ...stepLines(data)] };
   } catch (e) {
     return { ok: false, lines: [`Error: ${(e as Error).message}`] };
   }

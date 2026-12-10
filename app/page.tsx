@@ -18,7 +18,7 @@ function Card({ title, value, total, why, sql }: {
     <div className="rounded border border-neutral-200 p-5">
       <p className="text-sm text-neutral-600">{title}</p>
       <p className="mt-2 text-3xl font-semibold tabular-nums">{fmtInt(value)}</p>
-      <p className="text-sm text-neutral-500 tabular-nums">de {fmtInt(total)} · {fmtPct(value, total)}</p>
+      <p className="text-sm text-neutral-500 tabular-nums">of {fmtInt(total)} · {fmtPct(value, total)}</p>
       <p className="mt-3 text-sm">{why}</p>
       <p className="mt-2 font-mono text-[11px] text-neutral-400">{sql}</p>
     </div>
@@ -26,16 +26,16 @@ function Card({ title, value, total, why, sql }: {
 }
 
 const PASS_LABEL: Record<string, string> = {
-  p1_email: "P1 · Mismo email (y móvil compatible) → fusionado",
-  p2_phone: "P2 · Mismo móvil, sin email en conflicto → fusionado",
-  p3_phone_diff_email: "P3 · Mismo móvil, emails distintos → fusionado y marcado",
-  p4_new_pending_review: "P4 · Mismo email, móvil distinto → NO fusionado, a revisión",
-  p5_new_pending_review: "P5 · Solo coincide el nombre → NO fusionado, a revisión",
-  p6_new: "P6 · Nada coincide → contacto nuevo",
+  p1_email: "P1 · Same email (and compatible mobile) → merged",
+  p2_phone: "P2 · Same mobile, no conflicting email → merged",
+  p3_phone_diff_email: "P3 · Same mobile, different emails → merged and flagged",
+  p4_new_pending_review: "P4 · Same email, different mobile → NOT merged, sent to review",
+  p5_new_pending_review: "P5 · Only the name matches → NOT merged, sent to review",
+  p6_new: "P6 · Nothing matches → new contact",
 };
 
 async function QualityPanel() {
-  await connection(); // datos en vivo: se leen en cada visita, no al compilar
+  await connection(); // live data: read on every visit, never at build time
   let supabase;
   try {
     supabase = db();
@@ -47,35 +47,35 @@ async function QualityPanel() {
     supabase.from("v_resolution_summary").select("*"),
   ]);
   if (error || !q) {
-    return <p className="text-sm text-red-700">No se pudo leer la base de datos: {error?.message}</p>;
+    return <p className="text-sm text-red-700">Could not read the database: {error?.message}</p>;
   }
   if (q.contacts_total === 0) {
-    return <p className="text-sm text-neutral-600">Todavía no hay contactos. Ve a <a className="underline" href="/admin">Carga de datos</a>.</p>;
+    return <p className="text-sm text-neutral-600">No contacts yet. Go to <a className="underline" href="/admin">Data loading</a>.</p>;
   }
   return (
     <>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Card title="Contactos con email utilizable" value={q.with_usable_email} total={q.contacts_total}
-          why="Es el techo de cualquier campaña por email." sql="v_data_quality.with_usable_email" />
-        <Card title="Contactos con consentimiento" value={q.with_consent} total={q.contacts_total}
-          why="El techo legal: sin consentimiento no se envía nada." sql="v_data_quality.with_consent" />
-        <Card title="Duplicados encontrados y unificados" value={q.duplicates_merged} total={q.naive_customers}
-          why={`Sumando lo que cada sistema cree que son sus clientes salen ${fmtInt(q.naive_customers)}; en realidad son ${fmtInt(q.contacts_total)} personas.`}
+        <Card title="Contacts with a usable email" value={q.with_usable_email} total={q.contacts_total}
+          why="The ceiling of any email campaign." sql="v_data_quality.with_usable_email" />
+        <Card title="Contacts with consent" value={q.with_consent} total={q.contacts_total}
+          why="The legal ceiling: without consent, nothing is sent." sql="v_data_quality.with_consent" />
+        <Card title="Duplicates found and merged" value={q.duplicates_merged} total={q.naive_customers}
+          why={`Adding up what each system thinks are its customers gives ${fmtInt(q.naive_customers)}; there are really ${fmtInt(q.contacts_total)} people.`}
           sql="naive_customers − contacts_total" />
-        <Card title="Filas de origen sin resolver" value={q.source_rows_unresolved} total={q.source_rows_total}
-          why="Tickets de café sin móvil (o con un móvil mal tecleado): compras que no se pueden atribuir a nadie."
-          sql="filas source_* sin enlace en contact_source_link" />
-        <Card title="Contactos sin actividad en 24 meses" value={q.stale_24m} total={q.contacts_total}
-          why="Base caducada: candidatos a limpiar o a una última reactivación." sql="v_data_quality.stale_24m" />
-        <Card title="Contactos sin ningún canal utilizable" value={q.reachable_no_channel} total={q.contacts_total}
-          why="Se guardan pero no se puede contactar con ellos: sin email/móvil válido o sin consentimiento."
+        <Card title="Source rows unresolved" value={q.source_rows_unresolved} total={q.source_rows_total}
+          why="Café tickets with no mobile (or a mistyped one): purchases that cannot be attributed to anyone."
+          sql="source_* rows with no link in contact_source_link" />
+        <Card title="Contacts with no activity in 24 months" value={q.stale_24m} total={q.contacts_total}
+          why="Stale data: candidates for clean-up or one last win-back." sql="v_data_quality.stale_24m" />
+        <Card title="Contacts reachable on no channel" value={q.reachable_no_channel} total={q.contacts_total}
+          why="Stored, but impossible to contact: no valid email/mobile, or no consent."
           sql="not can_email and not can_whatsapp" />
       </div>
 
-      <h2 className="mt-10 text-lg font-semibold">Qué hizo la regla de identidad con cada fila</h2>
+      <h2 className="mt-10 text-lg font-semibold">What the identity rule did with each row</h2>
       <table className="mt-3 w-full text-sm">
         <thead className="text-left text-neutral-500">
-          <tr><th className="py-2">Pasada</th><th className="py-2 text-right">Filas de origen</th><th className="py-2 text-right">Contactos</th></tr>
+          <tr><th className="py-2">Pass</th><th className="py-2 text-right">Source rows</th><th className="py-2 text-right">Contacts</th></tr>
         </thead>
         <tbody>
           {(passes ?? []).map((p: { match_method: string; source_rows: number; contacts: number }) => (
@@ -86,14 +86,14 @@ async function QualityPanel() {
             </tr>
           ))}
           <tr className="border-t border-neutral-100 text-neutral-500">
-            <td className="py-2">Sin resolver (ningún identificador)</td>
+            <td className="py-2">Unresolved (no identifier at all)</td>
             <td className="py-2 text-right tabular-nums">{fmtInt(q.source_rows_unresolved)}</td>
             <td className="py-2 text-right">—</td>
           </tr>
         </tbody>
       </table>
       <p className="mt-3 text-sm text-neutral-600">
-        Pendientes de revisión humana: {fmtInt(q.pending_review)} · Contactos fusionados con marca (mismo móvil, distinto email): {fmtInt(q.flagged_contacts)}
+        Pending human review: {fmtInt(q.pending_review)} · Contacts merged with a flag (same mobile, different email): {fmtInt(q.flagged_contacts)}
       </p>
     </>
   );
@@ -101,15 +101,14 @@ async function QualityPanel() {
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 py-10">
-      <h1 className="text-2xl font-semibold">Calidad de datos</h1>
+    <main className="mx-auto w-full max-w-6xl px-6 py-10">
+      <h1 className="text-2xl font-semibold">Data quality</h1>
       <p className="mt-2 max-w-3xl text-sm text-neutral-600">
-        Estudio de Lagree con cafetería de especialidad. Clases (app de reservas), cafetería (caja) y
-        clase de prueba (formulario) unificados en una sola ficha por persona. Cada número se calcula
-        en vivo desde la base de datos.
+        A Lagree studio with a specialty café. Classes (booking app), café (till) and trial class (web form)
+        merged into one record per person. Every number is computed live from the database.
       </p>
       <div className="mt-8">
-        <Suspense fallback={<p className="text-sm text-neutral-500">Cargando…</p>}>
+        <Suspense fallback={<p className="text-sm text-neutral-500">Loading…</p>}>
           <QualityPanel />
         </Suspense>
       </div>
