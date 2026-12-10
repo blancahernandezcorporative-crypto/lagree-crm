@@ -8,6 +8,9 @@ export const metadata: Metadata = {
 };
 
 const NAV = [
+  { href: "/contacts", label: "Contactos" },
+  { href: "/segments", label: "Segmentos" },
+  { href: "/review", label: "Revisión" },
   { href: "/", label: "Calidad de datos" },
   { href: "/admin", label: "Carga de datos" },
 ];
