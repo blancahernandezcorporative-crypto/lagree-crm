@@ -24,6 +24,10 @@
 
 6. **Las métricas dependían del reloj.** La primera versión calculaba "bono en vigor" o "sin actividad" con la fecha real, así que, con datos fijos, cada día los bonos irían caducando solos y los segmentos se vaciarían antes de la corrección. Esto no lo vi yo: lo detectó la propia IA al revisar los segmentos. Ahora "hoy" es la fecha del último dato registrado (09/12/2026), y los números son reproducibles.
 
+7. **El botón de reconstruir no tenía permiso para hacer lo que prometía.** Al pulsarlo salió "must be owner of sequence". Reiniciar los contadores de identificadores solo lo puede hacer el dueño de las tablas, y la web no lo es. La operación falló entera, así que no se perdió nada, y la función pasó a ejecutarse con los permisos de su creador, sin abrírsela a nadie más.
+
+8. **El traductor de Chrome cambió el código.** Al copiar el SQL de una página que Chrome estaba traduciendo, se pegó "DEVUELVE texto" en lugar de "returns text" y la base de datos lo rechazó. Desde entonces copio siempre con el botón de GitHub, que copia el original.
+
 ## Lo que decidí o arreglé yo
 
 - El negocio (estudio de Lagree con cafetería), quitar las suscripciones y dejar solo bonos, y cuáles son las tres fuentes.
