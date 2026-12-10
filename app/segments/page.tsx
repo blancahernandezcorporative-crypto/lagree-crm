@@ -79,8 +79,8 @@ export default function SegmentsPage(props: PageProps<"/segments">) {
 
       <h2 className="mt-12 text-lg font-semibold">Qué se exporta y qué no</h2>
       <p className="mt-2 max-w-3xl text-sm text-neutral-700">
-        El CSV solo lleva lo que necesita una campaña: <code>contact_id</code>, nombre de pila, canal y la dirección de ese canal
-        (email o móvil), solo si hay consentimiento para él. No salen apellidos, gasto, historial, Instagram, etapa ni fechas:
+        El CSV solo lleva lo que necesita una campaña: <code>contact_id</code>, nombre de pila, un único canal por persona
+        (email si se puede; si no, WhatsApp) y solo la dirección de ese canal, siempre con consentimiento. No salen apellidos, gasto, historial, Instagram, etapa ni fechas:
         la herramienta de envío no los necesita, y cada dato que sale del CRM es un dato más que se puede filtrar.
       </p>
 

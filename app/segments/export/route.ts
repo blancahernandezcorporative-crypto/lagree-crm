@@ -17,6 +17,7 @@ export async function GET(request: Request) {
       name = data.name;
     } else {
       criteria = cleanCriteria(JSON.parse(url.searchParams.get("c") ?? "{}"));
+      name = url.searchParams.get("name") || name;
     }
 
     const { data, error } = await supabase.rpc("segment_members", { criteria })
@@ -30,8 +31,9 @@ export async function GET(request: Request) {
     };
     const lines = ["contact_id,first_name,canal,email,movil"];
     for (const r of (data ?? []) as { contact_id: number; first_name: string | null; email_norm: string | null; phone_norm: string | null; can_email: boolean; can_whatsapp: boolean }[]) {
+      // Un solo canal por persona y solo su dirección: email si se puede, si no WhatsApp.
       const useEmail = criteria.channel !== "whatsapp" && r.can_email;
-      const useWa = criteria.channel !== "email" && r.can_whatsapp;
+      const useWa = !useEmail && criteria.channel !== "email" && r.can_whatsapp;
       lines.push([
         r.contact_id, r.first_name,
         useEmail ? "email" : "whatsapp",

@@ -43,7 +43,7 @@ export default function SegmentBuilder({ initial, initialName }: { initial: Crit
     if (cur.has(s)) cur.delete(s); else cur.add(s);
     set({ lifecycle: [...cur] });
   };
-  const exportHref = `/segments/export?c=${encodeURIComponent(JSON.stringify(c))}`;
+  const exportHref = `/segments/export?c=${encodeURIComponent(JSON.stringify(c))}&name=${encodeURIComponent(name || "segmento")}`;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[22rem_1fr]">
