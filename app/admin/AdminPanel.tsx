@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { loadSources, runResolution, type LoadResult } from "./actions";
+import { loadSources, rebuildAll, runResolution, type LoadResult } from "./actions";
 
 function Step({ title, help, action, label }: {
   title: string; help: string; label: string; action: () => Promise<LoadResult>;
@@ -39,6 +39,12 @@ export default function AdminPanel() {
         help="Ejecuta la regla de identidad en 6 pasadas sobre las filas que aún no tienen contacto. Idempotente: la segunda vez procesa 0 filas."
         label="Ejecutar resolución"
         action={runResolution}
+      />
+      <Step
+        title="3 · Reconstruir desde cero (opcional)"
+        help="Borra contactos, enlaces, interacciones y revisiones y los vuelve a calcular desde las fuentes, que nunca se tocan. Deshace cualquier fusión manual. Con los mismos datos salen exactamente los mismos números e identificadores. Los segmentos guardados se conservan."
+        label="Reconstruir todo"
+        action={rebuildAll}
       />
     </div>
   );

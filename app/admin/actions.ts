@@ -54,3 +54,18 @@ export async function runResolution(): Promise<LoadResult> {
     return { ok: false, lines: [`Error: ${(e as Error).message}`] };
   }
 }
+
+export async function rebuildAll(): Promise<LoadResult> {
+  try {
+    const { data, error } = await db().rpc("reset_crm");
+    if (error) return { ok: false, lines: [`Error: ${error.message}`] };
+    revalidatePath("/", "layout");
+    return {
+      ok: true,
+      lines: ["Contactos, enlaces, interacciones y revisión borrados y recalculados desde las fuentes:",
+        ...(data as { step: string; rows_processed: number }[]).map((r) => `${r.step}: ${r.rows_processed} filas`)],
+    };
+  } catch (e) {
+    return { ok: false, lines: [`Error: ${(e as Error).message}`] };
+  }
+}
