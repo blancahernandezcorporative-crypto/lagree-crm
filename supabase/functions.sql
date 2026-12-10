@@ -199,19 +199,30 @@ create or replace view v_normalization_nulls as
 -- movió a otro contacto por una fusión, aquí queda de qué contacto venía.
 alter table contact_source_link add column if not exists merged_from bigint references contact(contact_id);
 
+-- De qué fuente salió el nombre que se muestra. El nombre de la app de reservas
+-- (lo escribe la clienta al registrarse) es más fiable que el del formulario de
+-- prueba, donde a menudo llega en mayúsculas y sin tildes.
+alter table contact add column if not exists name_source text;
+
+create or replace function _name_rank(p_source text) returns int
+language sql immutable as $$
+  select case p_source when 'packs' then 1 when 'bookings' then 2 when 'trial' then 3 else 9 end
+$$;
+
 -- Crea un contacto nuevo a partir de una fila de origen.
-create or replace function _create_contact(p_email text, p_phone text, p_name_raw text,
+drop function if exists _create_contact(text, text, text, text, text);
+create or replace function _create_contact(p_source text, p_email text, p_phone text, p_name_raw text,
                                            p_name_norm text, p_ig text)
 returns bigint language plpgsql as $$
 declare
   v_id bigint;
   v_disp text := display_name(p_name_raw);
 begin
-  insert into contact (email_norm, phone_norm, first_name, last_name, name_norm, instagram)
+  insert into contact (email_norm, phone_norm, first_name, last_name, name_norm, instagram, name_source)
   values (p_email, p_phone,
           split_part(v_disp, ' ', 1),
           nullif(substr(v_disp, length(split_part(v_disp, ' ', 1)) + 2), ''),
-          p_name_norm, p_ig)
+          p_name_norm, p_ig, case when v_disp is not null then p_source end)
   returning contact_id into v_id;
   return v_id;
 end $$;
@@ -234,10 +245,18 @@ begin
     email_norm = coalesce(email_norm, p_email),
     phone_norm = coalesce(phone_norm, p_phone),
     name_norm  = coalesce(name_norm, p_name_norm),
-    first_name = coalesce(first_name, split_part(v_disp, ' ', 1)),
-    last_name  = coalesce(last_name, nullif(substr(v_disp, length(split_part(v_disp, ' ', 1)) + 2), '')),
     instagram  = coalesce(instagram, p_ig)
   where contact_id = p_contact;
+
+  -- Nombre visible: se sustituye solo si llega de una fuente más fiable (app > formulario).
+  if v_disp is not null then
+    update contact set
+      first_name  = split_part(v_disp, ' ', 1),
+      last_name   = nullif(substr(v_disp, length(split_part(v_disp, ' ', 1)) + 2), ''),
+      name_source = p_source
+    where contact_id = p_contact
+      and (name_source is null or _name_rank(p_source) < _name_rank(name_source));
+  end if;
 
   -- Consentimiento: manda la declaración explícita más reciente (app o formulario).
   -- La cafetería nunca da consentimiento (p_consent llega NULL).
@@ -345,7 +364,7 @@ begin
     end if;
 
     -- A partir de aquí NO hay fusión automática: se crea un contacto nuevo.
-    v_id := _create_contact(r.email_norm, r.phone_norm, r.name_raw, r.name_norm, r.instagram);
+    v_id := _create_contact(r.source_name, r.email_norm, r.phone_norm, r.name_raw, r.name_norm, r.instagram);
 
     -- P4 · mismo email que otro contacto pero con otro móvil: un email se comparte
     -- a menudo (parejas, familias). No se fusiona; se manda a revisión.
@@ -674,9 +693,12 @@ begin
   update interaction set contact_id = v_keep where contact_id = v_drop;
   update pack set contact_id = v_keep where contact_id = v_drop;
   update contact k set
-    email_norm = coalesce(k.email_norm, d.email_norm),
-    phone_norm = coalesce(k.phone_norm, d.phone_norm),
-    instagram  = coalesce(k.instagram, d.instagram)
+    email_norm  = coalesce(k.email_norm, d.email_norm),
+    phone_norm  = coalesce(k.phone_norm, d.phone_norm),
+    instagram   = coalesce(k.instagram, d.instagram),
+    first_name  = case when _name_rank(d.name_source) < _name_rank(k.name_source) then d.first_name else k.first_name end,
+    last_name   = case when _name_rank(d.name_source) < _name_rank(k.name_source) then d.last_name else k.last_name end,
+    name_source = case when _name_rank(d.name_source) < _name_rank(k.name_source) then d.name_source else k.name_source end
   from contact d where k.contact_id = v_keep and d.contact_id = v_drop;
   update contact set merged_into = v_keep where contact_id = v_drop;
   update review_queue set status = 'merged'
