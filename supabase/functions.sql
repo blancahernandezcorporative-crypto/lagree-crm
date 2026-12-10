@@ -612,6 +612,9 @@ create or replace view v_resolution_summary as
 --   min_spend               gasto total (clases + café) de al menos N €
 --   cafe_never_class        consume en la cafetería y nunca ha ido a clase
 --   acquisition_source      "bookings" | "packs" | "cafe" | "trial"
+--   exclude_pending_review  fuera quien tiene un posible duplicado sin revisar
+--   holdout                 "exclude" (sin el grupo de control) | "only" (solo el grupo de control)
+--                           grupo de control = 20 % fijo: contact_id % 5 = 0
 --   channel                 "email" | "whatsapp" | "any" (por defecto "any")
 --
 -- EL CONSENTIMIENTO NO ES UN CRITERIO OPCIONAL: se aplica aquí, al final de la
@@ -636,6 +639,12 @@ language sql stable as $$
     and (coalesce((criteria->>'cafe_never_class')::boolean, false) = false
          or (m.cafe_visits > 0 and m.classes_attended = 0))
     and (criteria->>'acquisition_source' is null or m.acquisition_source = criteria->>'acquisition_source')
+    and (coalesce((criteria->>'exclude_pending_review')::boolean, false) = false
+         or not exists (select 1 from review_queue r where r.status = 'pending'
+                        and m.contact_id in (r.contact_id_a, r.contact_id_b)))
+    and (criteria->>'holdout' is null
+         or (criteria->>'holdout' = 'exclude' and m.contact_id % 5 <> 0)
+         or (criteria->>'holdout' = 'only' and m.contact_id % 5 = 0))
     -- Consentimiento y canal: siempre, al final.
     and case coalesce(criteria->>'channel', 'any')
           when 'email' then m.can_email
@@ -679,6 +688,19 @@ end $$;
 create or replace function reject_review(p_review_id bigint) returns void
 language sql as $$ update review_queue set status = 'rejected' where review_id = p_review_id $$;
 
+-- Reconstruir todo desde las fuentes. Las tablas source_* no se tocan nunca, así que
+-- todo lo demás (contactos, enlaces, interacciones, bonos, revisión) se puede borrar y
+-- volver a calcular. Con los mismos datos salen exactamente los mismos contact_id
+-- (el contador se reinicia y las filas se recorren siempre en el mismo orden).
+-- Los segmentos guardados se conservan: son reglas, no listas.
+create or replace function reset_crm()
+returns table (step text, rows_processed int)
+language plpgsql as $$
+begin
+  truncate contact_source_link, review_queue, interaction, pack, contact restart identity cascade;
+  return query select * from resolve_identities();
+end $$;
+
 
 -- ---------------------------------------------------------------------
 -- 9. PERMISOS
@@ -693,7 +715,7 @@ begin
              join pg_namespace n on n.oid = p.pronamespace
              where n.nspname = 'public'
                and p.proname in ('resolve_identities', 'build_facts', 'refresh_lifecycle',
-                                 'merge_contacts', 'reject_review', 'segment_members', 'segment_count',
+                                 'merge_contacts', 'reject_review', 'reset_crm', 'segment_members', 'segment_count',
                                  '_create_contact', '_link_row')
     loop
       execute format('revoke execute on function %s from public, anon, authenticated', f);
