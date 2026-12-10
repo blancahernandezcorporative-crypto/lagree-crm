@@ -1,23 +1,27 @@
 """
-Genera los datos sintéticos del Lagree CRM.
+Generates the synthetic data for the Lagree CRM.
 
-TODO ES INVENTADO: nombres combinados al azar, emails en dominios reservados
-para ejemplos (example.com / example.net / example.org, RFC 2606) y móviles
-generados aleatoriamente. Ningún dato procede de una persona real.
+EVERYTHING IS INVENTED: randomly combined names, emails on domains reserved for
+examples (example.com / example.net / example.org, RFC 2606) and randomly
+generated mobile numbers. No value comes from a real person.
 
-Produce cuatro CSV (uno por fuente, tal como "llegarían" de cada sistema)
-con defectos inyectados a propósito, y la verdad de referencia (ground truth)
-para comprobar después si la resolución de identidad acierta:
+The business is in Madrid, so the source systems produce Spanish-looking data
+(names, "sí"/"no" answers, café product names). That is deliberate: this is
+what the raw exports of such a business would look like.
 
-  data/bookings.csv         app de reservas: cada reserva de clase
-  data/packs.csv            app de reservas: cada compra de bono
-  data/cafe.csv             caja de la cafetería: cada ticket
-  data/trial.csv            formulario de clase de prueba
-  data/ground_truth/row_to_person.csv   qué persona real hay detrás de cada fila
-  data/ground_truth/GROUND_TRUTH.md     defectos inyectados y cuántos de cada uno
+Produces four CSV files (one per source, as each system would "deliver" them)
+with deliberately injected defects, plus the ground truth used to check
+whether identity resolution gets it right:
 
-Uso:  python3 scripts/generate_data.py
-Es determinista (semilla fija): ejecutarlo dos veces da los mismos ficheros.
+  data/bookings.csv         booking app: one row per class booking
+  data/packs.csv            booking app: one row per pack purchase
+  data/cafe.csv             café till: one row per ticket
+  data/trial.csv            trial-class form
+  data/ground_truth/row_to_person.csv   which real person is behind each row
+  data/ground_truth/GROUND_TRUTH.md     injected defects and how many of each
+
+Usage:  python3 scripts/generate_data.py
+Deterministic (fixed seed): running it twice gives the same files.
 """
 
 import csv
@@ -62,9 +66,9 @@ MENU = [("Espresso", 1.80), ("Cortado", 2.00), ("Flat white", 3.20), ("Cappuccin
         ("Tostada de aguacate", 6.50), ("Bowl de açaí", 7.90), ("Croissant", 2.50),
         ("Banana bread", 3.20), ("Zumo verde", 4.80), ("Agua", 1.50)]
 
-PACKS = {5: (95.0, 60), 10: (170.0, 90), 20: (300.0, 180)}  # clases: (precio €, días de validez)
+PACKS = {5: (95.0, 60), 10: (170.0, 90), 20: (300.0, 180)}  # classes: (price EUR, days valid)
 
-# Registro de defectos inyectados (se vuelca a GROUND_TRUTH.md)
+# Log of injected defects (written to GROUND_TRUTH.md)
 defects = {}
 
 
@@ -77,7 +81,7 @@ def ascii_lower(s):
 
 
 # ---------------------------------------------------------------------------
-# Personas reales (ocultas). Cada una tiene un person_id que la app NO ve.
+# Real (hidden) people. Each has a person_id that the app NEVER sees.
 # ---------------------------------------------------------------------------
 
 used_names, used_mobiles, used_emails = set(), set(), set()
@@ -132,17 +136,17 @@ def fmt_phone(m, style):
 
 
 def messy_email(e):
-    """Como lo teclea la gente: mayúsculas, espacios al final."""
+    """How people actually type it: capitals, trailing spaces."""
     r = random.random()
     if r < 0.15:
-        bump("email con mayúsculas")
+        bump("email with capital letters")
         local, dom = e.split("@")
         return local.capitalize() + "@" + dom
     if r < 0.22:
-        bump("email con espacios al principio o al final")
+        bump("email with leading or trailing spaces")
         return f" {e} " if random.random() < 0.5 else f"{e} "
     if r < 0.26:
-        bump("email todo en mayúsculas")
+        bump("email all in capitals")
         return e.upper()
     return e
 
@@ -151,13 +155,13 @@ def messy_name(p):
     full = f"{p['first']} {p['last']}"
     r = random.random()
     if r < 0.12:
-        bump("nombre en mayúsculas y sin tildes")
+        bump("name in capitals without accents")
         return ascii_lower(full).upper()
     if r < 0.20:
-        bump("nombre en minúsculas")
+        bump("name in lower case")
         return full.lower()
     if r < 0.25:
-        bump("nombre con espacios dobles")
+        bump("name with double spaces")
         return full.replace(" ", "  ", 1)
     return full
 
@@ -168,23 +172,23 @@ def dt_between(a, b):
 
 
 # ---------------------------------------------------------------------------
-# Grupos de personas
+# Groups of people
 # ---------------------------------------------------------------------------
 
-alumnas = [new_person("alumna") for _ in range(60)]
+clients = [new_person("client") for _ in range(60)]
 
-# 8 parejas: dos personas distintas que comparten UN email en la app, cada una con su móvil
+# 8 couples: two different people sharing ONE email in the app, each with their own mobile
 couples = []
 for _ in range(8):
-    a, b = new_person("alumna_pareja"), new_person("alumna_pareja")
+    a, b = new_person("client_couple"), new_person("client_couple")
     b["shared_email"] = a["email"]
     a["shared_email"] = a["email"]
     couples.append((a, b))
-    alumnas += [a, b]
-bump("parejas que comparten email con móviles distintos (2 personas cada una)", 8)
+    clients += [a, b]
+bump("couples sharing one email with different mobiles (2 people each)", 8)
 
-# 10 alumnas que cambian de email a mitad de su historia (mismo móvil)
-two_email = random.sample([p for p in alumnas if p["group"] == "alumna"], 10)
+# 10 clients who change email halfway through their history (same mobile)
+two_email = random.sample([p for p in clients if p["group"] == "client"], 10)
 for p in two_email:
     while True:
         e2 = f"{ascii_lower(p['first'])}{random.randint(100, 999)}@{random.choice(DOMAINS)}"
@@ -192,20 +196,20 @@ for p in two_email:
             used_emails.add(e2)
             break
     p["email2"] = e2
-bump("personas con dos emails distintos y el mismo móvil", 10)
+bump("people with two different emails and the same mobile", 10)
 
-cafe_only = [new_person("solo_cafe") for _ in range(60)]
+cafe_only = [new_person("cafe_only") for _ in range(60)]
 leads = [new_person("lead") for _ in range(52)]
 
-# 3 homónimos: personas DISTINTAS con exactamente el mismo nombre que una alumna
-homonym_targets = random.sample([p for p in alumnas if p["group"] == "alumna"], 3)
+# 3 namesakes: DIFFERENT people with exactly the same name as a client
+homonym_targets = random.sample([p for p in clients if p["group"] == "client"], 3)
 for t in homonym_targets:
-    h = new_person("lead_homonimo", first=t["first"], last=t["last"])
+    h = new_person("lead_namesake", first=t["first"], last=t["last"])
     leads.append(h)
-bump("homónimos: dos personas distintas con el mismo nombre", 3)
+bump("namesakes: two different people with the same name", 3)
 
 # ---------------------------------------------------------------------------
-# Generación de filas
+# Row generation
 # ---------------------------------------------------------------------------
 
 bookings, packs_rows, cafe_rows, trial_rows = [], [], [], []
@@ -226,16 +230,16 @@ def consent_str(ok):
     return random.choice(["sí", "Si", "true", "1"]) if ok else random.choice(["no", "false", "0"])
 
 
-cafe_regulars = set(random.sample([p["pid"] for p in alumnas], 40))
+cafe_regulars = set(random.sample([p["pid"] for p in clients], 40))
 diff_mobile = random.sample(sorted(cafe_regulars), 8)
 for pid in diff_mobile:
-    people[pid]["cafe_mobile"] = new_mobile()  # da otro móvil en la cafetería (p. ej. el del trabajo)
-bump("alumnas que en la cafetería dan un móvil distinto al de la app (no enlazables)", 8)
+    people[pid]["cafe_mobile"] = new_mobile()  # gives another mobile at the café (e.g. a work phone)
+bump("clients who give the café a different mobile from the app one (cannot be linked)", 8)
 
-via_trial = set(random.sample([p["pid"] for p in alumnas if "shared_email" not in p], 30))
-alias_trial = random.sample(sorted(set(p["pid"] for p in alumnas if p["group"] == "alumna") - via_trial
+via_trial = set(random.sample([p["pid"] for p in clients if "shared_email" not in p], 30))
+alias_trial = random.sample(sorted(set(p["pid"] for p in clients if p["group"] == "client") - via_trial
                                    - set(t["pid"] for t in homonym_targets)), 7)
-bump("alumnas que pidieron la prueba con otro email y sin móvil (solo coincide el nombre)", 7)
+bump("clients who requested the trial with another email and no mobile (only the name matches)", 7)
 
 
 def add_trial(p, req_date, attended, email=None, mobile=True, name=None):
@@ -275,21 +279,21 @@ def add_cafe(p, when_dt, mobile_override=None):
         "amount_eur": f"{sum(i[1] for i in items):.2f}",
         "mobile": mobile,
     })
-    truth.append(("cafe", tid, pid))  # pid None = ticket anónimo
+    truth.append(("cafe", tid, pid))  # pid None = anonymous ticket
 
 
-# --- Alumnas: bonos, reservas, café y (algunas) clase de prueba ---
-for p in alumnas:
-    # más altas recientes que antiguas (el estudio está creciendo)
+# --- Clients: packs, bookings, café and (some) trial class ---
+for p in clients:
+    # more recent sign-ups than old ones (the studio is growing)
     first_day = TODAY - timedelta(days=int(25 + (1 - random.random() ** 0.6) * ((TODAY - START).days - 25)))
     switch = first_day + timedelta(days=random.randint(60, 300))
     per_week = random.choice([1, 1, 1, 2, 2])
     p_renew = random.choice([0.7, 0.85, 0.9, 0.95])
     if "email2" in p:
-        p_renew = 0.9                                       # siguen viniendo tras cambiar de email
+        p_renew = 0.9                                       # keep coming after changing email
         first_day = dt_between(START, TODAY - timedelta(days=400))
-        switch = date(2100, 1, 1)                           # se fija al comprar el 2.º bono
-    slot = random.choice([7, 8, 9, 10, 13, 18, 19, 20])  # hora habitual
+        switch = date(2100, 1, 1)                           # set when the 2nd pack is bought
+    slot = random.choice([7, 8, 9, 10, 13, 18, 19, 20])  # usual class hour
     if p["pid"] in via_trial:
         req = first_day - timedelta(days=random.randint(8, 25))
         add_trial(p, req, attended=True, mobile=random.random() > 0.3)
@@ -312,7 +316,7 @@ for p in alumnas:
         pk_n += 1
         pid_row = f"PK-{pk_n:04d}"
         if "email2" in p and pk_count.get(p["pid"], 0) == 1:
-            switch = buy                                     # cambia de email a partir del 2.º bono
+            switch = buy                                     # switches email from the 2nd pack on
         pk_count[p["pid"]] = pk_count.get(p["pid"], 0) + 1
         packs_rows.append({
             "purchase_id": pid_row,
@@ -352,24 +356,24 @@ for p in alumnas:
             if status != "cancelled":
                 used += 1
             last_class = day
-            # café después de clase
+            # café after class
             if status == "attended" and p["pid"] in cafe_regulars and random.random() < 0.35:
                 after = when + timedelta(minutes=random.randint(55, 100))
                 if random.random() < 0.85:
                     add_cafe(p, after)
                 else:
-                    add_cafe(None, after)  # no da el móvil: ticket anónimo
+                    add_cafe(None, after)  # does not give the mobile: anonymous ticket
             day += timedelta(days=max(1, int(random.gauss(7 / per_week, 1))))
         if random.random() > p_renew and not ("email2" in p and pk_count[p["pid"]] < 2):
-            break  # deja de venir
+            break  # stops coming
         buy = max(last_class, buy) + timedelta(days=random.randint(0, 20))
 
-# Defecto: el móvil tecleado en el campo del nombre (5 reservas)
+# Defect: mobile typed into the name field (5 bookings)
 for b in random.sample(bookings, 5):
     b["name"] = b["mobile"]
-bump("reservas con el móvil escrito en el campo nombre", 5)
+bump("bookings with the mobile typed into the name field", 5)
 
-# --- Solo café ---
+# --- Café only ---
 for p in cafe_only:
     visits = random.randint(2, 15)
     first_v = dt_between(START, TODAY - timedelta(days=5))
@@ -381,46 +385,46 @@ for p in cafe_only:
         else:
             add_cafe(None, when)
 
-# 12 clientes de solo café que acaban pidiendo una clase de prueba (con móvil)
+# 12 café-only customers who end up requesting a trial class (with mobile)
 for p in random.sample(cafe_only, 12):
     add_trial(p, dt_between(START + timedelta(days=60), TODAY - timedelta(days=3)),
               attended=random.random() < 0.5, mobile=True)
-bump("clientes de cafetería que después piden clase de prueba con su móvil", 12)
+bump("café customers who later request a trial class with their mobile", 12)
 
-# Tickets anónimos de paso (sin móvil)
+# Anonymous walk-in tickets (no mobile)
 for _ in range(80):
     d = dt_between(START, TODAY)
     add_cafe(None, datetime(d.year, d.month, d.day, random.randint(8, 18), random.randint(0, 59)))
 
-# Defecto: móvil mal tecleado en caja (8 dígitos) → no se puede usar
+# Defect: mistyped mobile at the till (8 digits) -> unusable
 typo_rows = random.sample([c for c in cafe_rows if c["mobile"]], 6)
 for c in typo_rows:
     digits = "".join(ch for ch in c["mobile"] if ch.isdigit())[-9:]
     c["mobile"] = digits[:8]
-bump("tickets con el móvil mal tecleado (8 dígitos, inutilizable)", 6)
+bump("tickets with a mistyped mobile (8 digits, unusable)", 6)
 
-# --- Leads que nunca compran ---
+# --- Leads who never buy ---
 for p in leads:
     req = dt_between(START + timedelta(days=30), TODAY - timedelta(days=1))
-    is_homonym = p["group"] == "lead_homonimo"
+    is_homonym = p["group"] == "lead_namesake"
     add_trial(p, req, attended=random.random() < 0.35, mobile=(not is_homonym) and random.random() > 0.3)
 
-# Defecto: emails inválidos en el formulario de prueba
+# Defect: invalid emails in the trial form
 bad = random.sample([t for t in trial_rows if t["request_id"] in
                      {r for s, r, pid in truth if s == "trial" and people[pid]["group"] == "lead"}], 5)
 for t in bad:
     e = t["email"].strip()
     t["email"] = e.replace("@", "") if random.random() < 0.5 else e.rsplit(".", 1)[0]
-bump("emails inválidos en el formulario de prueba (sin @ o sin dominio)", 5)
+bump("invalid emails in the trial form (no @ or no domain)", 5)
 
-# Defecto: filas duplicadas exactas (la exportación repite filas)
-for rows, n, label in [(bookings, 12, "reservas duplicadas exactas"), (cafe_rows, 8, "tickets duplicados exactos")]:
+# Defect: exact duplicate rows (the export repeats rows)
+for rows, n, label in [(bookings, 12, "exact duplicate bookings"), (cafe_rows, 8, "exact duplicate tickets")]:
     for r in random.sample(rows, n):
         rows.insert(rows.index(r) + 1, dict(r))
     bump(label, n)
 
 # ---------------------------------------------------------------------------
-# Escritura
+# Output
 # ---------------------------------------------------------------------------
 
 def write(name, rows, fields):
@@ -439,9 +443,9 @@ with open(os.path.join(GT, "row_to_person.csv"), "w", newline="", encoding="utf-
     w = csv.writer(f)
     w.writerow(["source_name", "source_row_id", "true_person_id", "person_group"])
     for s, r, pid in truth:
-        w.writerow([s, r, pid or "", people[pid]["group"] if pid else "anonimo"])
+        w.writerow([s, r, pid or "", people[pid]["group"] if pid else "anonymous"])
 
-# Resumen
+# Summary
 n_unique_rows = {"bookings": len({b["booking_id"] for b in bookings}), "cafe": len({c["ticket_id"] for c in cafe_rows})}
 persons_seen = {pid for _, _, pid in truth if pid}
 groups = {}
@@ -450,61 +454,62 @@ for pid in persons_seen:
 anon = sum(1 for s, _, pid in truth if s == "cafe" and pid is None)
 
 lines = [
-    "# Verdad de referencia (ground truth)",
+    "# Ground truth",
     "",
-    "Generado por `scripts/generate_data.py` (semilla fija 42). **Todos los datos son inventados**:",
-    "nombres combinados al azar, emails en dominios reservados para ejemplos (example.com/.net/.org)",
-    "y móviles aleatorios.",
+    "Generated by `scripts/generate_data.py` (fixed seed 42). **All data is invented**:",
+    "randomly combined names, emails on domains reserved for examples (example.com/.net/.org)",
+    "and random mobile numbers. The business is in Madrid, so values look Spanish (names, `sí`/`no`,",
+    "café products) on purpose: that is what its raw exports would look like.",
     "",
-    "La app **no usa** estos ficheros. Sirven para comprobar si la resolución de identidad acierta.",
+    "The app **does not use** these files. They exist to check whether identity resolution is right.",
     "",
-    "## Filas por fuente (tal como llegan)",
+    "## Rows per source (as they arrive)",
     "",
-    "| Fichero | Filas en el CSV | Filas únicas (sin duplicados exactos) |",
+    "| File | Rows in the CSV | Unique rows (no exact duplicates) |",
     "|---|---|---|",
     f"| bookings.csv | {len(bookings)} | {n_unique_rows['bookings']} |",
     f"| packs.csv | {len(packs_rows)} | {len(packs_rows)} |",
     f"| cafe.csv | {len(cafe_rows)} | {n_unique_rows['cafe']} |",
     f"| trial.csv | {len(trial_rows)} | {len(trial_rows)} |",
     "",
-    "## Personas reales detrás de los datos",
+    "## Real people behind the data",
     "",
-    f"**{len(persons_seen)} personas distintas** aparecen en alguna fila identificable.",
-    f"Además hay **{anon} tickets de café anónimos** (sin móvil): no pertenecen a nadie identificable.",
+    f"**{len(persons_seen)} different people** appear in at least one identifiable row.",
+    f"There are also **{anon} anonymous café tickets** (no mobile): they belong to no identifiable person.",
     "",
-    "| Grupo | Personas |",
+    "| Group | People |",
     "|---|---|",
 ] + [f"| {g} | {n} |" for g, n in sorted(groups.items())] + [
     "",
-    "## Defectos inyectados a propósito",
+    "## Deliberately injected defects",
     "",
-    "| Defecto | Cuántos |",
+    "| Defect | How many |",
     "|---|---|",
 ] + [f"| {k} | {v} |" for k, v in defects.items()] + [
     "",
-    "Formatos de fecha distintos por fuente (a propósito):",
+    "A different date format per source (on purpose):",
     "",
-    "- bookings.csv → `dd/mm/aaaa HH:MM`",
-    "- packs.csv → `aaaa-mm-dd`",
-    "- cafe.csv → `aaaa-mm-dd HH:MM:SS`",
-    "- trial.csv → `dd/mm/aaaa`",
+    "- bookings.csv → `dd/mm/yyyy HH:MM`",
+    "- packs.csv → `yyyy-mm-dd`",
+    "- cafe.csv → `yyyy-mm-dd HH:MM:SS`",
+    "- trial.csv → `dd/mm/yyyy`",
     "",
-    "Formatos de móvil mezclados: `612345678`, `612 34 56 78`, `+34612345678`, `+34 612 345 678`,",
+    "Mixed mobile formats: `612345678`, `612 34 56 78`, `+34612345678`, `+34 612 345 678`,",
     "`612-345-678`, `0034612345678`.",
     "",
-    "Consentimiento en la app escrito de formas distintas: `sí`, `Si`, `true`, `1` / `no`, `false`, `0`.",
+    "Consent in the app written in different ways: `sí`, `Si`, `true`, `1` / `no`, `false`, `0`.",
     "",
-    "## Qué debería hacer la regla de identidad",
+    "## What the identity rule should do",
     "",
-    "- Las **8 parejas** (mismo email, móviles distintos) **no** deben fusionarse: van a revisión (pasada 4).",
-    "- Las **10 personas con dos emails** y el mismo móvil deben acabar en un solo contacto, marcado (pasada 3).",
-    "- Las **7 alumnas** que pidieron la prueba con otro email y sin móvil solo coinciden por nombre:",
-    "  van a revisión, no se fusionan (pasada 5). Son la misma persona, pero la regla no tiene pruebas suficientes.",
-    "- Los **3 homónimos** también coinciden solo por nombre y van a revisión. Son personas distintas:",
-    "  si la pasada 5 fusionara automáticamente, juntaría a desconocidos. Es el argumento de por qué no se fusiona por nombre.",
-    "- Las **8 alumnas** que dan otro móvil en la cafetería **no se pueden enlazar**: su café queda como",
-    "  un contacto aparte de \"solo café\". Es una limitación conocida, no un error.",
-    "- Los tickets anónimos y los de móvil mal tecleado quedan sin resolver y se cuentan.",
+    "- The **8 couples** (same email, different mobiles) must **not** be merged: they go to review (pass 4).",
+    "- The **10 people with two emails** and the same mobile must end up as one contact, flagged (pass 3).",
+    "- The **7 clients** who requested the trial with another email and no mobile only match on name:",
+    "  they go to review and are not merged (pass 5). They are the same person, but the rule lacks evidence.",
+    "- The **3 namesakes** also match only on name and go to review. They are different people:",
+    "  if pass 5 merged automatically it would join strangers. This is the argument for never merging on name.",
+    "- The **8 clients** who give the café another mobile **cannot be linked**: their café visits stay",
+    "  as a separate \"café only\" contact. A known limitation, not an error.",
+    "- Anonymous tickets and mistyped mobiles stay unresolved and are counted.",
 ]
 with open(os.path.join(GT, "GROUND_TRUTH.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")

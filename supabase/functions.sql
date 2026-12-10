@@ -1,48 +1,48 @@
 -- =====================================================================
--- Lagree CRM · normalización, resolución de identidad, métricas y segmentos
+-- Lagree CRM · normalisation, identity resolution, metrics and segments
 --
--- Se ejecuta DESPUÉS de schema.sql. Se puede volver a ejecutar sin problema
--- (todo es "create or replace").
+-- Runs AFTER schema.sql. Safe to run again at any time (everything is
+-- "create or replace").
 --
--- Piezas:
---   1. Normalización: funciones puras. Si un valor no se puede usar devuelven
---      NULL; nunca adivinan ni corrigen.
---   2. v_source_identity: las cuatro fuentes leídas con los valores normalizados.
---      Las tablas source_* no se modifican jamás.
---   3. resolve_identities(): la regla de identidad en 6 pasadas. Idempotente:
---      solo procesa filas que aún no tienen enlace en contact_source_link.
---   4. build_facts(): interacciones y bonos a partir de los enlaces.
---   5. refresh_lifecycle(): etapa de cada contacto, calculada, nunca a mano.
---   6. Vistas de métricas y de calidad de datos.
---   7. Segmentos como reglas (JSON), con el consentimiento aplicado SIEMPRE.
---   8. Fusión manual desde la cola de revisión, conservando el identificador muerto.
+-- Pieces:
+--   1. Normalisation: pure functions. If a value cannot be used they return
+--      NULL; they never guess or correct.
+--   2. v_source_identity: the four sources read with normalised values.
+--      The source_* tables are never modified.
+--   3. resolve_identities(): the 6-pass identity rule. Idempotent: it only
+--      processes rows that do not have a link in contact_source_link yet.
+--   4. build_facts(): interactions and packs built from the links.
+--   5. refresh_lifecycle(): each contact's stage, computed, never typed.
+--   6. Metric and data-quality views.
+--   7. Segments as rules (JSON), with consent ALWAYS applied.
+--   8. Manual merge from the review queue, keeping the dead identifier.
 -- =====================================================================
 
 
 -- ---------------------------------------------------------------------
--- 1. NORMALIZACIÓN
+-- 1. NORMALISATION
 -- ---------------------------------------------------------------------
 
--- Email: quitar espacios y pasar a minúsculas. Si no tiene forma de email, NULL.
--- Decisión: NO se quitan puntos ni "+etiquetas" (eso solo es válido en Gmail y
--- unir dos emails distintos sin pruebas es fusionar a ciegas).
+-- Email: trim spaces and lower-case. If it does not look like an email, NULL.
+-- Decision: dots and "+tags" are NOT removed (that is only valid for Gmail, and
+-- joining two different emails without evidence is merging blind).
 create or replace function norm_email(raw text) returns text
 language sql immutable as $$
   select case when e ~ '^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$' then e end
   from (select lower(btrim(coalesce(raw, ''))) as e) t
 $$;
 
--- Móvil español: quedarse con los dígitos, aceptar prefijo 34 o 0034 y exigir
--- 9 dígitos que empiecen por 6 o 7. Resultado: +34XXXXXXXXX. Si no, NULL.
+-- Spanish mobile: keep the digits, accept a 34 or 0034 prefix and require
+-- 9 digits starting with 6 or 7. Result: +34XXXXXXXXX. Otherwise NULL.
 create or replace function norm_phone(raw text) returns text
 language sql immutable as $$
   select case when d ~ '^(0034|34)?[67][0-9]{8}$' then '+34' || right(d, 9) end
   from (select regexp_replace(coalesce(raw, ''), '[^0-9]', '', 'g') as d) t
 $$;
 
--- Nombre SOLO PARA COMPARAR: minúsculas, sin tildes, sin espacios dobles.
--- Si contiene dígitos (alguien escribió el móvil en el nombre), NULL.
--- El nombre original se conserva para mostrarlo.
+-- Name FOR COMPARISON ONLY: lower-case, no accents, no double spaces.
+-- If it contains digits (someone typed the mobile in the name field), NULL.
+-- The original name is kept for display.
 create or replace function norm_name(raw text) returns text
 language sql immutable as $$
   select case when n = '' or n ~ '[0-9]' then null else n end
@@ -55,17 +55,17 @@ language sql immutable as $$
   ) t
 $$;
 
--- Nombre para mostrar: espacios limpios y mayúscula inicial. NULL si trae dígitos.
+-- Display name: clean spaces and initial capitals. NULL if it contains digits.
 create or replace function display_name(raw text) returns text
 language sql immutable as $$
   select case when n = '' or n ~ '[0-9]' then null else initcap(lower(n)) end
   from (select regexp_replace(btrim(coalesce(raw, '')), '\s+', ' ', 'g') as n) t
 $$;
 
--- Fechas: cada fuente usa un formato distinto. Se aceptan exactamente estos cuatro;
--- cualquier otra cosa (o una fecha imposible como 31/02) devuelve NULL.
---   dd/mm/aaaa HH:MM  ·  dd/mm/aaaa  ·  aaaa-mm-dd  ·  aaaa-mm-dd HH:MM:SS
--- Las horas se interpretan en hora de Madrid.
+-- Dates: each source uses a different format. Exactly these four are accepted;
+-- anything else (or an impossible date such as 31/02) returns NULL.
+--   dd/mm/yyyy HH:MM  ·  dd/mm/yyyy  ·  yyyy-mm-dd  ·  yyyy-mm-dd HH:MM:SS
+-- Times are read as Madrid local time.
 create or replace function parse_ts(raw text) returns timestamptz
 language plpgsql stable as $$
 declare
@@ -90,8 +90,8 @@ exception when others then
   return null;
 end $$;
 
--- Sí / no escrito de muchas formas. Lo que no se reconoce es NULL (desconocido),
--- y un consentimiento desconocido NUNCA cuenta como sí.
+-- Yes / no written in many ways (Spanish and English). Anything unrecognised is
+-- NULL (unknown), and unknown consent NEVER counts as yes.
 create or replace function parse_bool(raw text) returns boolean
 language sql immutable as $$
   select case
@@ -101,7 +101,7 @@ language sql immutable as $$
   from (select lower(btrim(coalesce(raw, ''))) as v) t
 $$;
 
--- Importes: admite coma o punto decimal. Si no es un número, NULL.
+-- Amounts: accepts a decimal comma or point. If it is not a number, NULL.
 create or replace function parse_num(raw text) returns numeric
 language sql immutable as $$
   select case when v ~ '^-?[0-9]+(\.[0-9]+)?$' then v::numeric end
@@ -110,13 +110,12 @@ $$;
 
 
 -- ---------------------------------------------------------------------
--- 1b. FECHA DE REFERENCIA
+-- 1b. REFERENCE DATE
 -- ---------------------------------------------------------------------
--- Los datos son una foto fija (inventada) hasta el 09/12/2026. Si las métricas
--- usaran la fecha real del reloj, cada día que pasa todos los bonos irían
--- caducando y los números cambiarían solos sin que llegue ningún dato nuevo.
--- Por eso "hoy" es la fecha de la última interacción registrada: los números
--- son reproducibles y, si llegaran datos nuevos, avanzaría con ellos.
+-- The data is a fixed (invented) snapshot up to 09/12/2026. If metrics used the
+-- real clock, every passing day would expire packs and change the numbers with
+-- no new data arriving. So "today" is the date of the latest recorded
+-- interaction: numbers are reproducible, and it moves forward with new data.
 create or replace function crm_now() returns timestamptz
 language sql stable as $$
   select coalesce((select max(occurred_at) from interaction where occurred_at <= now()), now())
@@ -127,7 +126,7 @@ language sql stable as $$ select (crm_now() at time zone 'Europe/Madrid')::date 
 
 
 -- ---------------------------------------------------------------------
--- 2. LAS FUENTES, NORMALIZADAS (sin tocar las tablas originales)
+-- 2. THE SOURCES, NORMALISED (without touching the original tables)
 -- ---------------------------------------------------------------------
 
 create or replace view v_source_identity as
@@ -145,7 +144,7 @@ create or replace view v_source_identity as
   union all
   select 'cafe', ticket_id, parse_ts(sold_at),
          null, norm_phone(mobile),
-         null, null, null, null          -- la caja no recoge ni nombre ni email
+         null, null, null, null          -- the till records neither name nor email
   from source_cafe
   union all
   select 'trial', request_id, parse_ts(requested_at),
@@ -153,7 +152,7 @@ create or replace view v_source_identity as
          name, norm_name(name), nullif(btrim(instagram), ''), parse_bool(marketing_ok)
   from source_trial;
 
--- Cuántos valores salen NULL al normalizar, por fuente y campo (hallazgos, no errores)
+-- How many values become NULL when normalised, per source and field (findings, not errors)
 create or replace view v_normalization_nulls as
   select 'bookings' as source_name,
          count(*) as rows_total,
@@ -192,16 +191,16 @@ create or replace view v_normalization_nulls as
 
 
 -- ---------------------------------------------------------------------
--- 3. RESOLUCIÓN DE IDENTIDAD
+-- 3. IDENTITY RESOLUTION
 -- ---------------------------------------------------------------------
 
--- Columna extra para que una fusión manual sea reversible: si un enlace se
--- movió a otro contacto por una fusión, aquí queda de qué contacto venía.
+-- Extra column so a manual merge is reversible: if a link was moved to another
+-- contact by a merge, this records which contact it came from.
 alter table contact_source_link add column if not exists merged_from bigint references contact(contact_id);
 
--- De qué fuente salió el nombre que se muestra. El nombre de la app de reservas
--- (lo escribe la clienta al registrarse) es más fiable que el del formulario de
--- prueba, donde a menudo llega en mayúsculas y sin tildes.
+-- Which source the displayed name came from. The booking-app name (typed by the
+-- client when signing up) is more reliable than the trial-form name, which often
+-- arrives in capitals and without accents.
 alter table contact add column if not exists name_source text;
 
 create or replace function _name_rank(p_source text) returns int
@@ -209,7 +208,7 @@ language sql immutable as $$
   select case p_source when 'packs' then 1 when 'bookings' then 2 when 'trial' then 3 else 9 end
 $$;
 
--- Crea un contacto nuevo a partir de una fila de origen.
+-- Creates a new contact from a source row.
 drop function if exists _create_contact(text, text, text, text, text);
 create or replace function _create_contact(p_source text, p_email text, p_phone text, p_name_raw text,
                                            p_name_norm text, p_ig text)
@@ -227,8 +226,8 @@ begin
   return v_id;
 end $$;
 
--- Enlaza una fila de origen con un contacto y completa los datos que le falten.
--- Nunca sobrescribe un dato que el contacto ya tiene.
+-- Links a source row to a contact and fills in any data the contact is missing.
+-- It never overwrites a value the contact already has.
 create or replace function _link_row(p_source text, p_row text, p_contact bigint,
                                      p_method text, p_score numeric, p_flag boolean,
                                      p_email text, p_phone text, p_name_raw text,
@@ -248,7 +247,7 @@ begin
     instagram  = coalesce(instagram, p_ig)
   where contact_id = p_contact;
 
-  -- Nombre visible: se sustituye solo si llega de una fuente más fiable (app > formulario).
+  -- Display name: replaced only if it comes from a more reliable source (app > form).
   if v_disp is not null then
     update contact set
       first_name  = split_part(v_disp, ' ', 1),
@@ -258,8 +257,8 @@ begin
       and (name_source is null or _name_rank(p_source) < _name_rank(name_source));
   end if;
 
-  -- Consentimiento: manda la declaración explícita más reciente (app o formulario).
-  -- La cafetería nunca da consentimiento (p_consent llega NULL).
+  -- Consent: the most recent explicit statement wins (app or form).
+  -- The café never gives consent (p_consent arrives as NULL).
   if p_consent is not null then
     update contact set
       consent_email    = p_consent,
@@ -271,17 +270,17 @@ begin
   end if;
 end $$;
 
--- La regla, en pasadas de la señal más fuerte a la más débil.
--- Cada fila se procesa una sola vez (si ya tiene enlace, se salta: idempotencia).
--- Las filas se recorren por fecha, así el contacto más antiguo es el que sobrevive.
+-- The rule, in passes from the strongest signal to the weakest.
+-- Each row is processed only once (if it already has a link it is skipped: idempotency).
+-- Rows are read in date order, so the oldest contact is the one that survives.
 --
---   P1  mismo email y mismo móvil (o uno de los dos sin móvil) .... fusiona
---   P2  mismo móvil y a uno de los dos le falta el email ........... fusiona
---   P3  mismo móvil, emails distintos .............................. fusiona y MARCA
---   P4  mismo email, móviles distintos ............................. NO fusiona → revisión
---   P5  solo coincide el nombre .................................... NO fusiona → revisión
---   P6  nada coincide .............................................. contacto nuevo
---   --  fila sin email, sin móvil y sin nombre (ticket anónimo) ..... sin resolver
+--   P1  same email and same mobile (or one of them has no mobile) ... merge
+--   P2  same mobile and one of them has no email ..................... merge
+--   P3  same mobile, different emails ................................ merge and FLAG
+--   P4  same email, different mobiles ................................ do NOT merge -> review
+--   P5  only the name matches ........................................ do NOT merge -> review
+--   P6  nothing matches .............................................. new contact
+--   --  row with no email, no mobile and no name (anonymous ticket) .. unresolved
 create or replace function resolve_identities()
 returns table (step text, rows_processed int)
 language plpgsql as $$
@@ -301,13 +300,13 @@ begin
   loop
     v_id := null;
 
-    -- Sin ningún identificador: no se puede saber quién es.
+    -- No identifier at all: there is no way to know who it is.
     if r.email_norm is null and r.phone_norm is null and r.name_norm is null then
       ku := ku + 1;
       continue;
     end if;
 
-    -- P1 · mismo email y móvil compatible
+    -- P1 · same email and compatible mobile
     if r.email_norm is not null then
       if r.phone_norm is not null then
         select contact_id into v_id from contact
@@ -319,8 +318,8 @@ begin
            order by contact_id limit 1;
         end if;
       else
-        -- La fila no trae móvil: solo se fusiona si ese email pertenece a UN único contacto.
-        -- Si hay varios (email compartido), es ambiguo y no se elige a ciegas.
+        -- The row has no mobile: merge only if that email belongs to ONE single contact.
+        -- If there are several (shared email) it is ambiguous, and we do not pick blindly.
         select count(*) into v_cnt from contact where merged_into is null and email_norm = r.email_norm;
         if v_cnt = 1 then
           select contact_id into v_id from contact where merged_into is null and email_norm = r.email_norm;
@@ -336,7 +335,7 @@ begin
     end if;
 
     if r.phone_norm is not null then
-      -- P2 · mismo móvil, y a uno de los dos le falta el email (no hay contradicción)
+      -- P2 · same mobile, and one of the two has no email (no contradiction)
       select contact_id into v_id from contact
        where merged_into is null and phone_norm = r.phone_norm
          and (email_norm is null or r.email_norm is null)
@@ -349,8 +348,8 @@ begin
         continue;
       end if;
 
-      -- P3 · mismo móvil, emails distintos: un móvil es casi siempre de una sola
-      -- persona, así que se fusiona, pero queda marcado para poder revisarlo.
+      -- P3 · same mobile, different emails: a mobile almost always belongs to one
+      -- person, so it is merged, but flagged so it can be reviewed.
       select contact_id into v_id from contact
        where merged_into is null and phone_norm = r.phone_norm
        order by contact_id limit 1;
@@ -363,11 +362,11 @@ begin
       end if;
     end if;
 
-    -- A partir de aquí NO hay fusión automática: se crea un contacto nuevo.
+    -- From here on there is NO automatic merge: a new contact is created.
     v_id := _create_contact(r.source_name, r.email_norm, r.phone_norm, r.name_raw, r.name_norm, r.instagram);
 
-    -- P4 · mismo email que otro contacto pero con otro móvil: un email se comparte
-    -- a menudo (parejas, familias). No se fusiona; se manda a revisión.
+    -- P4 · same email as another contact but a different mobile: emails are often
+    -- shared (couples, families). Not merged; sent to review.
     v_other := null;
     if r.email_norm is not null then
       select contact_id into v_other from contact
@@ -383,8 +382,8 @@ begin
       continue;
     end if;
 
-    -- P5 · solo coincide el nombre. Los nombres se repiten: fusionar por nombre
-    -- juntaría a desconocidos. No se fusiona; se manda a revisión.
+    -- P5 · only the name matches. Names repeat: merging on name would join
+    -- strangers. Not merged; sent to review.
     if r.name_norm is not null then
       select contact_id into v_other from contact
        where merged_into is null and name_norm = r.name_norm and contact_id <> v_id
@@ -399,7 +398,7 @@ begin
       continue;
     end if;
 
-    -- P6 · nada coincide: es una persona nueva.
+    -- P6 · nothing matches: a new person.
     perform _link_row(r.source_name, r.source_row_id, v_id, 'p6_new', null, false,
                       null, null, r.name_raw, r.name_norm, r.instagram, r.consent, r.occurred_at);
     k6 := k6 + 1;
@@ -409,22 +408,22 @@ begin
   perform refresh_lifecycle();
 
   return query values
-    ('P1 mismo email', k1), ('P2 mismo móvil sin email en conflicto', k2),
-    ('P3 mismo móvil, emails distintos (marcado)', k3),
-    ('P4 mismo email, móvil distinto (a revisión)', k4),
-    ('P5 solo coincide el nombre (a revisión)', k5),
-    ('P6 contacto nuevo', k6), ('Sin resolver (sin ningún identificador)', ku);
+    ('P1 same email', k1), ('P2 same mobile, no conflicting email', k2),
+    ('P3 same mobile, different emails (flagged)', k3),
+    ('P4 same email, different mobile (to review)', k4),
+    ('P5 only the name matches (to review)', k5),
+    ('P6 new contact', k6), ('Unresolved (no identifier at all)', ku);
 end $$;
 
 
 -- ---------------------------------------------------------------------
--- 4. INTERACCIONES Y BONOS (a partir de los enlaces; idempotente)
+-- 4. INTERACTIONS AND PACKS (built from the links; idempotent)
 -- ---------------------------------------------------------------------
 
 create or replace function build_facts() returns void
 language plpgsql as $$
 begin
-  -- Reservas de clase
+  -- Class bookings
   insert into interaction (contact_id, occurred_at, type, amount_eur, source_name, source_row_id)
   select l.contact_id, parse_ts(b.class_time),
          case lower(btrim(b.status)) when 'attended' then 'class_attended'
@@ -436,7 +435,7 @@ begin
   where parse_ts(b.class_time) is not null
   on conflict do nothing;
 
-  -- Compras de bono
+  -- Pack purchases
   insert into interaction (contact_id, occurred_at, type, amount_eur, source_name, source_row_id)
   select l.contact_id, parse_ts(p.purchased_at), 'pack_purchase', parse_num(p.price_eur), 'packs', p.purchase_id
   from source_packs p
@@ -454,7 +453,7 @@ begin
     and parse_ts(p.expires_at) is not null
   on conflict do nothing;
 
-  -- Tickets de cafetería
+  -- Café tickets
   insert into interaction (contact_id, occurred_at, type, amount_eur, source_name, source_row_id)
   select l.contact_id, parse_ts(c.sold_at), 'cafe_purchase', parse_num(c.amount_eur), 'cafe', c.ticket_id
   from source_cafe c
@@ -462,7 +461,7 @@ begin
   where parse_ts(c.sold_at) is not null
   on conflict do nothing;
 
-  -- Clase de prueba: la solicitud y, si fue, la asistencia
+  -- Trial class: the request and, if they came, the attendance
   insert into interaction (contact_id, occurred_at, type, amount_eur, source_name, source_row_id)
   select l.contact_id, parse_ts(t.requested_at), 'trial_request', null, 'trial', t.request_id
   from source_trial t
@@ -480,11 +479,11 @@ end $$;
 
 
 -- ---------------------------------------------------------------------
--- 5. ESTADO DE CADA BONO Y ETAPA DE CADA CONTACTO
+-- 5. STATUS OF EACH PACK AND STAGE OF EACH CONTACT
 -- ---------------------------------------------------------------------
 
--- Clases restantes: se calculan, no se guardan. Consumen clase la asistencia y
--- el no-show; la cancelación no.
+-- Classes left: computed, never stored. Attendance and no-shows use up a class;
+-- cancellations do not.
 create or replace view v_pack_status as
   select p.pack_id, p.contact_id, p.source_purchase_id, p.pack_type, p.classes_included,
          p.price_eur, p.purchased_at, p.expires_at,
@@ -499,11 +498,11 @@ create or replace view v_pack_status as
     group by b.pack_purchase_id
   ) u on u.pack_purchase_id = p.source_purchase_id;
 
--- Etapas:  active_pack > lapsed > lead > cafe_only
---   active_pack  tiene un bono en vigor con clases
---   lapsed       compró bonos, pero ninguno sigue en vigor
---   lead         pidió la clase de prueba y no ha comprado
---   cafe_only    solo consume en la cafetería
+-- Stages:  active_pack > lapsed > lead > cafe_only
+--   active_pack  has a valid pack with classes left
+--   lapsed       bought packs, but none is still valid
+--   lead         requested a trial class and has not bought
+--   cafe_only    only buys at the café
 create or replace function refresh_lifecycle() returns void
 language sql as $$
   update contact c set lifecycle_stage = s.stage
@@ -524,10 +523,10 @@ $$;
 
 
 -- ---------------------------------------------------------------------
--- 6. MÉTRICAS POR CONTACTO Y CALIDAD DE DATOS
+-- 6. PER-CONTACT METRICS AND DATA QUALITY
 -- ---------------------------------------------------------------------
 
--- Atributos calculados (nunca tecleados). Solo contactos vivos (no fusionados).
+-- Computed attributes (never typed). Live contacts only (not merged away).
 create or replace view v_contact_metrics as
   select c.contact_id, c.first_name, c.last_name, c.email_norm, c.phone_norm, c.instagram,
          c.lifecycle_stage, c.consent_email, c.consent_whatsapp, c.consent_source, c.consent_date,
@@ -583,15 +582,15 @@ create or replace view v_contact_metrics as
   ) src on true
   where c.merged_into is null;
 
--- Los seis números del panel de calidad, cada uno con su denominador.
+-- The six numbers of the quality panel, each with its denominator.
 create or replace view v_data_quality as
   with m as (select * from v_contact_metrics),
   src as (
     select (select count(*) from source_bookings) + (select count(*) from source_packs)
          + (select count(*) from source_cafe) + (select count(*) from source_trial) as source_rows
   ),
-  -- Lo que cada sistema cree que son "sus clientes", sumado, sin CRM:
-  -- cuentas de la app (email distinto), móviles distintos en caja, solicitudes de prueba.
+  -- What each system believes are "its customers", added up, with no CRM:
+  -- app accounts (distinct email), distinct mobiles at the till, trial requests.
   naive as (
     select
       (select count(distinct coalesce(norm_email(email), norm_phone(mobile))) from (
@@ -613,31 +612,31 @@ create or replace view v_data_quality as
     (select count(*) from review_queue where status = 'pending') as pending_review,
     (select count(distinct contact_id) from contact_source_link where flagged) as flagged_contacts;
 
--- Recuento por pasada (lo que hizo la regla con cada fila)
+-- Count per pass (what the rule did with each row)
 create or replace view v_resolution_summary as
   select match_method, count(*) as source_rows, count(distinct contact_id) as contacts
   from contact_source_link group by match_method order by match_method;
 
 
 -- ---------------------------------------------------------------------
--- 7. SEGMENTOS COMO REGLAS
+-- 7. SEGMENTS AS RULES
 -- ---------------------------------------------------------------------
--- criteria (JSON), todos opcionales y combinables (Y lógico):
+-- criteria (JSON), all optional and combinable (logical AND):
 --   lifecycle               ["lead","active_pack",...]
---   trial_no_purchase_days  pidió la prueba hace más de N días y nunca compró bono
---   max_classes_remaining   bono en vigor con N clases o menos
---   inactive_days           sin ninguna interacción en los últimos N días
---   active_within_days      con alguna interacción en los últimos N días
---   min_spend               gasto total (clases + café) de al menos N €
---   cafe_never_class        consume en la cafetería y nunca ha ido a clase
+--   trial_no_purchase_days  requested a trial more than N days ago and never bought a pack
+--   max_classes_remaining   valid pack with N classes or fewer left
+--   inactive_days           no interaction in the last N days
+--   active_within_days      some interaction in the last N days
+--   min_spend               total spend (classes + café) of at least N EUR
+--   cafe_never_class        buys at the café and has never taken a class
 --   acquisition_source      "bookings" | "packs" | "cafe" | "trial"
---   exclude_pending_review  fuera quien tiene un posible duplicado sin revisar
---   holdout                 "exclude" (sin el grupo de control) | "only" (solo el grupo de control)
---                           grupo de control = 20 % fijo: contact_id % 5 = 0
---   channel                 "email" | "whatsapp" | "any" (por defecto "any")
+--   exclude_pending_review  leave out anyone with a possible duplicate not yet reviewed
+--   holdout                 "exclude" (without the control group) | "only" (control group only)
+--                           control group = fixed 20%: contact_id % 5 = 0
+--   channel                 "email" | "whatsapp" | "any" (default "any")
 --
--- EL CONSENTIMIENTO NO ES UN CRITERIO OPCIONAL: se aplica aquí, al final de la
--- consulta, y no hay forma de quitarlo desde la interfaz.
+-- CONSENT IS NOT AN OPTIONAL CRITERION: it is applied here, at the bottom of the
+-- query, and there is no way to remove it from the interface.
 create or replace function segment_members(criteria jsonb)
 returns setof v_contact_metrics
 language sql stable as $$
@@ -664,7 +663,7 @@ language sql stable as $$
     and (criteria->>'holdout' is null
          or (criteria->>'holdout' = 'exclude' and m.contact_id % 5 <> 0)
          or (criteria->>'holdout' = 'only' and m.contact_id % 5 = 0))
-    -- Consentimiento y canal: siempre, al final.
+    -- Consent and channel: always, at the bottom.
     and case coalesce(criteria->>'channel', 'any')
           when 'email' then m.can_email
           when 'whatsapp' then m.can_whatsapp
@@ -677,11 +676,11 @@ language sql stable as $$ select count(*) from segment_members(criteria) $$;
 
 
 -- ---------------------------------------------------------------------
--- 8. FUSIÓN MANUAL (desde la cola de revisión)
+-- 8. MANUAL MERGE (from the review queue)
 -- ---------------------------------------------------------------------
--- Sobrevive el contacto más antiguo. El otro NO se borra: queda con merged_into
--- apuntando al superviviente, para que cualquier referencia al número viejo siga
--- resolviendo. Los enlaces movidos guardan en merged_from de dónde venían.
+-- The oldest contact survives. The other one is NOT deleted: merged_into points to
+-- the survivor, so anything referencing the old number still resolves. Moved links
+-- record in merged_from where they came from.
 create or replace function merge_contacts(p_a bigint, p_b bigint) returns bigint
 language plpgsql as $$
 declare
@@ -710,14 +709,14 @@ end $$;
 create or replace function reject_review(p_review_id bigint) returns void
 language sql as $$ update review_queue set status = 'rejected' where review_id = p_review_id $$;
 
--- Reconstruir todo desde las fuentes. Las tablas source_* no se tocan nunca, así que
--- todo lo demás (contactos, enlaces, interacciones, bonos, revisión) se puede borrar y
--- volver a calcular. Con los mismos datos salen exactamente los mismos contact_id
--- (el contador se reinicia y las filas se recorren siempre en el mismo orden).
--- Los segmentos guardados se conservan: son reglas, no listas.
--- security definer: reiniciar los contadores (restart identity) exige ser dueño de
--- las secuencias, así que se ejecuta con los permisos de quien creó la función.
--- Solo el servidor (service_role) puede llamarla: el público no tiene permiso.
+-- Rebuild everything from the sources. The source_* tables are never touched, so
+-- everything else (contacts, links, interactions, packs, reviews) can be deleted and
+-- recomputed. The same data gives exactly the same contact_ids (the counter is reset
+-- and rows are always read in the same order). Saved segments are kept: they are
+-- rules, not lists.
+-- security definer: resetting the counters (restart identity) requires owning the
+-- sequences, so it runs with the rights of the function's creator. Only the server
+-- (service_role) can call it: the public has no permission.
 create or replace function reset_crm()
 returns table (step text, rows_processed int)
 language plpgsql security definer set search_path = public as $$
@@ -728,10 +727,10 @@ end $$;
 
 
 -- ---------------------------------------------------------------------
--- 9. PERMISOS
+-- 9. PERMISSIONS
 -- ---------------------------------------------------------------------
--- Nadie con la clave pública puede ejecutar estas funciones. La app las llama
--- desde el servidor con la clave secreta.
+-- Nobody with the public key can run these functions. The app calls them from the
+-- server with the secret key.
 do $$
 declare f text;
 begin

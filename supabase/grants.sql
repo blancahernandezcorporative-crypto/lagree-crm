@@ -1,12 +1,11 @@
 -- =====================================================================
--- Lagree CRM · permisos
--- Se ejecuta después de schema.sql y functions.sql.
+-- Lagree CRM · permissions
+-- Runs after schema.sql and functions.sql.
 --
--- Los proyectos nuevos de Supabase no dan permisos automáticos sobre las
--- tablas creadas por SQL. La app usa la clave secreta (rol service_role)
--- desde el servidor, así que solo ese rol recibe permisos. Los roles
--- públicos (anon, authenticated) no reciben ninguno: con la clave pública
--- no se puede leer ni escribir nada.
+-- New Supabase projects do not grant automatic access to tables created with
+-- SQL. The app uses the secret key (service_role) from the server, so only that
+-- role gets permissions. The public roles (anon, authenticated) get none: with
+-- the public key nothing can be read or written.
 -- =====================================================================
 
 grant usage on schema public to service_role;
