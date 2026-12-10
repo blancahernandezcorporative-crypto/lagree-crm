@@ -110,7 +110,8 @@ export default function SegmentBuilder({ initial, initialName }: { initial: Crit
         <button type="button" onClick={() => { setC({ channel: "any" }); setName(""); }} className="text-xs text-neutral-500 underline">Limpiar criterios</button>
       </div>
 
-      <div>
+      {/* En pantallas estrechas el resultado va primero: el recuento se ve sin bajar */}
+      <div className="order-first lg:order-none">
         <div className="flex flex-wrap items-baseline gap-4">
           <p className="text-4xl font-semibold tabular-nums">{result ? fmt(result.count) : "…"}</p>
           <p className="text-sm text-neutral-600">personas en esta audiencia {pending && "(calculando…)"}</p>
