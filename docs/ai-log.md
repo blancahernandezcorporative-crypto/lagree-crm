@@ -1,43 +1,43 @@
-# Log de uso de IA
+# AI use log
 
-**Herramienta:** Claude (Anthropic), en chat. La IA escribió casi todo el código, el SQL y el borrador de estos documentos, y me guio paso a paso en el despliegue (GitHub, Vercel y Supabase), porque no había programado antes. Las decisiones de negocio y las reglas sobre qué es un cliente las tomé yo, y revisé los resultados en la web en cada paso.
+**Tool:** Claude (Anthropic), in chat. The AI wrote almost all of the code, the SQL and the drafts of these documents, and guided me step by step through the deployment (GitHub, Vercel and Supabase). I made the business decisions and the rules about what a customer is, and I checked the results on the live site at every step.
 
-## Lo que pedí y salió bien a la primera
+## What I asked for and worked first time
 
-- La estructura de la app, el despliegue en Vercel y las tablas, partiendo del modelo del club de pádel del brief.
-- Las funciones de limpieza (email, móvil, nombre y fechas), con la condición de que devolvieran vacío en lugar de adivinar.
-- Los datos inventados, con defectos metidos a propósito y la lista exacta de cuáles y cuántos. Al cargarlos en la web, los números coincidieron con esa lista: se descartaron justo las 12 reservas y los 8 tickets duplicados.
+- The app structure, the Vercel deployment and the tables, starting from the padel-club model in the brief.
+- The cleaning functions (email, mobile, name and dates), on the condition that they return empty instead of guessing.
+- The invented data, with defects injected on purpose and the exact list of which and how many. When it was loaded on the site, the numbers matched that list: exactly the 12 duplicate bookings and 8 duplicate tickets were discarded.
 
-## Lo que salió mal y cómo se detectó
+## What went wrong and how it was caught
 
-1. **La regla "mismo email → misma persona".** La guía proponía fusionar automáticamente cuando coincide el email, y el esquema de partida no dejaba que dos personas tuvieran el mismo. Cuando la IA me preguntó si una pareja que reserva con el mismo email era una persona o dos, contesté que dos, y que cada uno tendría que reservar por su cuenta. Con esa respuesta, la regla de la guía no servía: habría juntado a las 8 parejas de mis datos. Cambiamos la regla (mismo email con móviles distintos va a revisión) y quitamos esa restricción. **Es la decisión que más pesa en el trabajo.**
+1. **The "same email → same person" rule.** The guide suggested merging automatically when the email matches, and the starting schema did not allow two people to share an email. When the AI asked me whether a couple booking with the same email was one person or two, I answered two, and that each of them should book separately. With that answer, the guide's rule no longer worked: it would have merged the 8 couples in my data. We changed the rule (same email with different mobiles goes to review) and removed that constraint. **This is the decision that carries the most weight in the project.**
 
-2. **Los datos no tenían el defecto que decían tener.** La IA dijo que había metido 10 personas con dos emails y el mismo móvil, pero al ejecutar la regla solo apareció 1. Lo detectó la propia IA al comparar el recuento con su lista de defectos: casi todas dejaban de venir antes de cambiar de email. Se corrigió y ahora salen las 10.
+2. **The data did not have the defect it claimed to have.** The AI said it had injected 10 people with two emails and the same mobile, but when the rule ran only 1 appeared. The AI itself caught it by comparing the count with its own defect list: almost all of them stopped coming before changing email. It was fixed and now all 10 appear.
 
-3. **Faltaban permisos en la base de datos.** Al pulsar "Cargar datos" salió *permission denied*. Los proyectos nuevos de Supabase no dan permisos automáticos sobre las tablas, y la IA no lo había previsto. Se dieron permisos solo a la parte del servidor, nunca al público.
+3. **Missing database permissions.** Pressing "Load data" returned *permission denied*. New Supabase projects do not grant automatic access to tables, and the AI had not anticipated it. Permissions were granted to the server side only, never to the public.
 
-4. **La exportación sacaba datos de más.** Exporté el CSV del segmento y, al revisarlo, salió que algunas filas con canal "email" llevaban también el móvil. Lo vio la IA. Ahora sale un solo canal por persona y solo su dirección.
+4. **The export sent out more data than needed.** I exported the segment CSV and, on review, some rows with channel "email" also carried the mobile. The AI spotted it. Now there is a single channel per person and only its address.
 
-5. **Un nombre sin tildes.** En la lista del segmento apareció "Begona Sanchez Pastor". La IA lo señaló: el CRM cogía el nombre del primer sistema en el que aparecía la persona, aunque estuviera mal escrito. Ahora prefiere el de la app. Begoña sigue saliendo sin tilde porque solo existe en el formulario y lo escribió así, y el CRM no se inventa datos.
+5. **A name without accents.** "Begona Sanchez Pastor" appeared in the segment list. The AI pointed out that the CRM took the name from the first system where the person appeared, even if it was badly typed. Now it prefers the booking-app name. Begoña still appears without the accent because she only exists in the trial form and typed it that way, and the CRM does not invent data.
 
-6. **Las fechas dependían del reloj.** La IA se dio cuenta de que, con datos fijos, cada día que pasara los bonos irían caducando solos y los segmentos se quedarían vacíos antes de la corrección. Ahora "hoy" es la fecha del último dato (09/12/2026).
+6. **Dates depended on the clock.** The AI realised that, with fixed data, every passing day would expire packs and empty the segments before marking. Now "today" is the date of the latest data point (09/12/2026).
 
-7. **El botón de reconstruir no tenía permiso.** Al pulsarlo salió *must be owner of sequence*. No se perdió nada porque la operación se deshizo entera, y se corrigió con un pequeño cambio de SQL.
+7. **The rebuild button lacked permission.** Pressing it returned *must be owner of sequence*. Nothing was lost because the whole operation rolled back, and it was fixed with a small SQL change.
 
-8. **El traductor de Chrome cambió el código.** Al copiar el SQL de una página traducida, se pegó "DEVUELVE texto" en vez de "returns text" y dio error. Desde entonces copio con el botón de GitHub, que copia el original.
+8. **Chrome's translator changed the code.** Copying the SQL from a translated page pasted "DEVUELVE texto" instead of "returns text", and it failed. Since then I copy with GitHub's copy button, which copies the original.
 
-9. **Un error mío.** Escribí mal el nombre de las dos variables en Vercel ("SUPBASE" en vez de "SUPABASE") y la web no conectaba. Lo encontramos al mirar la lista de variables.
+9. **A mistake of mine.** I misspelled the two variable names in Vercel ("SUPBASE" instead of "SUPABASE") and the site could not connect. We found it by looking at the list of variables.
 
-## Lo que decidí yo
+## What I decided
 
-- El negocio: un estudio de Lagree con cafetería, y sus tres fuentes de datos.
-- Quitar las suscripciones y dejar solo bonos, porque era más simple.
-- Que una pareja con el mismo email son dos personas.
-- Que dos móviles distintos, sin ningún otro dato en común, no se fusionan.
-- La audiencia principal: gente que pidió la clase de prueba hace más de 14 días y no compró.
-- Aceptar la propuesta de la IA de que dar el móvil en la caja para sumar puntos no es permiso para mandar publicidad (Ley 34/2002, LSSI, art. 21).
-- En la cola de revisión, fusionar a Eva Mora: pidió la prueba 23 días antes de apuntarse en la app y la alumna no tenía prueba propia.
+- The business: a Lagree studio with a café, and its three data sources.
+- Dropping subscriptions and keeping only class packs, because it was simpler.
+- That a couple with the same email are two people.
+- That two different mobiles, with no other data in common, are not merged.
+- The main audience: people who requested a trial class more than 14 days ago and did not buy.
+- Accepting the AI's proposal that giving a mobile at the till to collect points is not permission to send marketing (Spanish Law 34/2002, LSSI, art. 21).
+- In the review queue, merging Eva Mora: she requested the trial 23 days before signing up in the app, and the client record had no trial of its own.
 
-## Algo que ahora entiendo y antes no
+## One thing I now understand that I did not before
 
-> PENDIENTE: escribirlo yo.
+> PENDING: to be written by me.

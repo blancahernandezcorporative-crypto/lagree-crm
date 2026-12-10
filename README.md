@@ -1,76 +1,76 @@
 # Lagree CRM
 
-**CRM en vivo:** https://lagree-crm.vercel.app · sin login · **todos los datos son inventados**
+**Live CRM:** https://lagree-crm.vercel.app · no login · **all data is invented**
 
-## El negocio y el problema
+## The business and the problem
 
-Un estudio de Lagree con seis máquinas vende clases con bonos (5, 10 o 20 clases) y, en el mismo local, café de especialidad. Sus datos nacen en tres sitios que no se hablan: la **app de reservas** conoce a cada alumna por su email y su móvil, la **caja de la cafetería** solo por el móvil que da para sumar puntos, y el **formulario de clase de prueba** por un email y un usuario de Instagram. Hoy el estudio no sabe que quien pide un matcha cada mañana es la misma persona que reserva la clase de las 8, así que la cuenta dos o tres veces y cree tener más clientes de los que tiene. No puede saber quién probó una clase y no volvió, qué clientes de la cafetería nunca han subido a una máquina, a quién se le acaba el bono o cuánto vale de verdad una alumna sumando clases y café. Sin esas respuestas, cada acción comercial es un descuento a ciegas.
+A Lagree studio with six machines sells classes through class packs (5, 10 or 20 classes) and, in the same space, specialty coffee. Its data is born in three places that do not talk to each other: the **booking app** knows each client by email and mobile, the **café till** only by the mobile number given to collect loyalty points, and the **trial-class form** by an email and an Instagram handle. Today the studio cannot tell that the person ordering a matcha every morning is the same one who books the 8 a.m. class, so it counts her two or three times and believes it has more customers than it does. It cannot know who tried a class and never came back, which café regulars have never set foot on a machine, whose pack is about to run out, or what a client is really worth across classes and coffee. Without those answers, every commercial action ends up as a blind discount.
 
-Este CRM junta las tres fuentes en **una ficha por persona**, con su consentimiento, y permite construir audiencias que se recalculan solas.
+This CRM brings the three sources together into **one record per person**, with their consent, and lets the studio build audiences that recompute themselves.
 
-## Cómo está hecho, en una imagen
+## How it works, in one picture
 
 ```mermaid
 flowchart LR
-  A[App de reservas<br/>email + móvil] --> R
-  B[Caja cafetería<br/>solo móvil] --> R
-  C[Formulario de prueba<br/>email + Instagram] --> R
-  R{{Regla de identidad<br/>6 pasadas}} --> P[(Una ficha por persona<br/>contact_id propio)]
-  P --> I[Todo lo que hizo<br/>clases · bonos · cafés · prueba]
-  P --> S[Segmentos como reglas<br/>siempre con consentimiento]
+  A[Booking app<br/>email + mobile] --> R
+  B[Café till<br/>mobile only] --> R
+  C[Trial form<br/>email + Instagram] --> R
+  R{{Identity rule<br/>6 passes}} --> P[(One record per person<br/>own contact_id)]
+  P --> I[Everything they did<br/>classes · packs · coffees · trial]
+  P --> S[Segments as rules<br/>always with consent]
 ```
 
-Modelo completo: [docs/modelo-de-datos.md](docs/modelo-de-datos.md)
+Full model: [docs/data-model.md](docs/data-model.md)
 
-## La regla de identidad, en cinco líneas
+## The identity rule, in five lines
 
-1. **Mismo email y mismo móvil** (o a una de las dos filas le falta el móvil) → es la misma persona.
-2. **Mismo móvil** y a una de las dos le falta el email (la caja no lo recoge) → misma persona.
-3. **Mismo móvil con emails distintos** → misma persona, pero queda marcada: un móvil casi nunca se comparte.
-4. **Mismo email con móviles distintos** → **no se fusiona**, va a revisión: las parejas y las familias comparten email.
-5. **Solo coincide el nombre** → **no se fusiona**, va a revisión: los nombres se repiten. Si no coincide nada, es una persona nueva.
+1. **Same email and same mobile** (or one of the two rows has no mobile) → same person.
+2. **Same mobile** and one of the rows has no email (the till never records one) → same person.
+3. **Same mobile with different emails** → same person, but flagged: a mobile is almost never shared.
+4. **Same email with different mobiles** → **not merged**, sent to review: couples and families share emails.
+5. **Only the name matches** → **not merged**, sent to review: names repeat. If nothing matches, it is a new person.
 
-Resultado sobre los datos: de 5.649 filas de origen, **3.262** se unieron por email, **903** por móvil, **1.019** por móvil con otro email (10 personas), **8** fueron a revisión por email compartido, **10** por nombre, **187** crearon una persona nueva y **260** no se pueden atribuir a nadie (tickets de café sin móvil).
+Result on the data: of 5,649 source rows, **3,262** were linked by email, **903** by mobile, **1,019** by mobile with another email (10 people), **8** went to review for a shared email, **10** for a name-only match, **187** created a new person and **260** cannot be attributed to anyone (café tickets with no mobile).
 
-Comparado con la verdad de referencia de los datos inventados: **0 fusiones erróneas** (nunca junta a dos personas distintas).
+Checked against the ground truth of the invented data: **0 wrong merges** (it never joins two different people).
 
-## Los seis números de calidad (en vivo en la portada)
+## The six data-quality numbers (live on the home page)
 
-| Número | Valor | Qué significa para el negocio |
+| Number | Value | What it means for the business |
 |---|---|---|
-| Contactos con email utilizable | 145 de 205 (70,7 %) | Techo de cualquier campaña por email |
-| Contactos con consentimiento | 110 de 205 (53,7 %) | El techo legal real |
-| Duplicados unificados | 74 de 279 (26,5 %) | Sumando lo que cada sistema cree que son sus clientes salen 279; son 205 personas |
-| Filas de origen sin resolver | 260 de 5.649 (4,6 %) | Compras de café que no se pueden atribuir a nadie |
-| Sin actividad en 24 meses | 12 de 205 (5,9 %) | Base caducada |
-| Sin ningún canal utilizable | 95 de 205 (46,3 %) | Se guardan, pero no se puede hablar con ellos |
+| Contacts with a usable email | 145 of 205 (70.7%) | The ceiling of any email campaign |
+| Contacts with consent | 110 of 205 (53.7%) | The real legal ceiling |
+| Duplicates found and merged | 74 of 279 (26.5%) | Adding up what each system thinks are its customers gives 279; there are 205 people |
+| Source rows unresolved | 260 of 5,649 (4.6%) | Café purchases that cannot be attributed to anyone |
+| No activity in 24 months | 12 of 205 (5.9%) | Stale data |
+| Reachable on no channel | 95 of 205 (46.3%) | Stored, but impossible to talk to |
 
-**La decisión que sale de aquí:** casi la mitad de la base no es contactable, y son sobre todo clientes de la cafetería que dan el móvil para sumar puntos pero nunca han dado permiso para recibir mensajes. Pedir el consentimiento en la caja a cambio de algo concreto (por ejemplo, el quinto café gratis) es la acción con más retorno.
+**The decision that follows:** almost half of the base cannot be contacted, and they are mostly café customers who give their mobile to collect points but have never agreed to receive messages. Asking for consent at the till in exchange for something concrete (for example, the fifth coffee free) is the action with the highest return.
 
-## Qué hace el CRM (pantallas)
+## What the CRM does (screens)
 
-- **Contactos:** buscar, filtrar por etapa y ver el consentimiento de cada persona.
-- **Ficha de contacto:** sus datos, sus bonos, todo lo que hizo en las tres fuentes en una sola línea de tiempo y, sobre todo, **cómo la conocía cada sistema y qué regla la unió**.
-- **Segmentos:** audiencias definidas como reglas, con recuento en vivo; se guardan como definición, no como lista, y se exportan en CSV con lo mínimo.
-- **Revisión:** los casos dudosos de las pasadas 4 y 5, para que decida una persona.
-- **Calidad de datos** y **Carga de datos.**
+- **Contacts:** search, filter by stage and see each person's consent.
+- **Contact record:** their data, their packs, everything they did across the three sources in a single timeline and, above all, **how each system knew them and which rule linked them**.
+- **Segments:** audiences defined as rules, with a live count; saved as a definition, not a list, and exported as a minimal CSV.
+- **Review:** the doubtful cases from passes 4 and 5, for a person to decide.
+- **Data quality** and **Data loading.**
 
-Plan de activación (dos segmentos y un disparador con grupo de control): [docs/plan-de-activacion.md](docs/plan-de-activacion.md)
+Activation plan (two segments and one journey trigger with a control group): [docs/activation-plan.md](docs/activation-plan.md)
 
-## Qué construiría después
+## What I would build next
 
-1. Pedir el consentimiento en la caja y medir cuántos clientes de cafetería pasan a ser contactables.
-2. Conectar la herramienta de envío para cerrar el circuito: enviar, registrar quién abrió y suprimir a quien no responde.
-3. Un registro de cambios de consentimiento (quién lo dio, cuándo y cómo), además del estado actual.
+1. Ask for consent at the till and measure how many café customers become contactable.
+2. Connect a sending tool to close the loop: send, record who opened, and suppress non-responders.
+3. A consent history (who gave it, when and how), not just the current state.
 
-## Para reproducirlo
+## Reproducing it
 
-1. En Supabase, ejecutar `supabase/schema.sql`, `supabase/functions.sql` y `supabase/grants.sql`.
-2. En Vercel, definir `SUPABASE_URL` y `SUPABASE_SECRET_KEY` (nunca se suben al repositorio).
-3. En la web, **Carga de datos** → *Cargar datos* → *Ejecutar resolución*. Ambos pasos se pueden repetir sin duplicar nada.
+1. In Supabase, run `supabase/schema.sql`, `supabase/functions.sql` and `supabase/grants.sql`.
+2. In Vercel, set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (never committed to the repository).
+3. On the site, **Data loading** → *Load data* → *Run resolution*. Both steps can be repeated without duplicating anything.
 
-Los datos se generan con `scripts/generate_data.py` (semilla fija, siempre los mismos). La lista exacta de defectos inyectados está en [data/ground_truth/GROUND_TRUTH.md](data/ground_truth/GROUND_TRUTH.md) y `scripts/verify_resolution.sql` comprueba la regla contra ella.
+The data is generated by `scripts/generate_data.py` (fixed seed, always identical). The exact list of injected defects is in [data/ground_truth/GROUND_TRUTH.md](data/ground_truth/GROUND_TRUTH.md), and `scripts/verify_resolution.sql` checks the rule against it. The business is in Madrid, so the raw data looks Spanish (names, `sí`/`no` answers, café products) on purpose.
 
-**Stack:** Next.js + TypeScript + Tailwind en Vercel; Postgres en Supabase. La lógica de identidad, métricas y segmentos vive en SQL para que cada número tenga su consulta.
+**Stack:** Next.js + TypeScript + Tailwind on Vercel; Postgres on Supabase. The identity, metric and segment logic lives in SQL so that every number has its query.
 
-**Uso de IA:** construido con Claude (Anthropic) como asistente de código y de redacción. Qué hizo, qué hizo mal y qué decidí yo: [docs/log-ia.md](docs/log-ia.md).
+**AI use:** built with Claude (Anthropic) as a coding and writing assistant. What it did, what it got wrong and what I decided: [docs/ai-log.md](docs/ai-log.md).

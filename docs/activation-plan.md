@@ -1,46 +1,46 @@
-# Plan de activación
+# Activation plan
 
-Dos segmentos que funcionan en el CRM y un disparador de journey especificado. No se envía nada: el CRM produce la audiencia y define cómo saber si funcionó. Las cifras son las de los datos a 09/12/2026 y se recalculan solas en **Segmentos**.
+Two segments that work in the CRM and one specified journey trigger. Nothing is sent: the CRM produces the audience and defines how to tell whether it worked. Figures are those of the data as of 09/12/2026 and recompute themselves in **Segments**.
 
-Regla común a todo: **el consentimiento no es un filtro opcional**. La base de datos excluye siempre a quien no lo ha dado, y el canal solo se usa si la dirección es válida.
+A rule common to all of them: **consent is not an optional filter**. The database always excludes anyone who has not given it, and a channel is only used if its address is valid.
 
-## Segmento 1 · Prueba sin compra (más de 14 días) → conversión
-
-| | |
-|---|---|
-| **Condición en los datos** | Pidió la clase de prueba hace más de 14 días y nunca ha comprado un bono |
-| **Qué se hace** | Secuencia de conversión. Es la única audiencia del estudio donde un descuento está justificado: todavía no ha pagado nada |
-| **Regla guardada** | `{"trial_no_purchase_days": 14, "exclude_pending_review": true, "holdout": "exclude"}` |
-| **Tamaño** | 71 personas cumplen la condición → 52 con consentimiento → 45 sin duplicados pendientes → **34 para enviar** y **11 de control** |
-
-El embudo ya es un hallazgo: **19 de 71 leads (27 %) no se pueden contactar** porque no marcaron la casilla en el formulario.
-
-## Segmento 2 · Bono a punto de acabarse (≤ 2 clases) → renovación
+## Segment 1 · Trial, no purchase (14+ days) → conversion
 
 | | |
 |---|---|
-| **Condición en los datos** | Tiene un bono en vigor al que le quedan 2 clases o menos |
-| **Qué se hace** | Recordatorio de renovación en el momento justo, a su hora habitual de clase. Sin descuento: ya ha decidido seguir viniendo |
-| **Regla guardada** | `{"max_classes_remaining": 2}` |
-| **Tamaño** | 6 personas cumplen la condición → **3 con consentimiento** |
+| **Condition in the data** | Requested a trial class more than 14 days ago and has never bought a pack |
+| **Action** | Conversion sequence. The only audience in the studio where a discount is justified: they have not paid anything yet |
+| **Saved rule** | `{"trial_no_purchase_days": 14, "exclude_pending_review": true, "holdout": "exclude"}` |
+| **Size** | 71 people meet the condition → 52 with consent → 45 with no pending duplicates → **34 to send** and **11 in the control group** |
 
-Es pequeño porque es una foto de un día. La regla se evalúa a diario y cada día entran las que acaban de gastar clases. Es el ingreso más fácil del CRM: no hay que convencer a nadie.
+The funnel is already a finding: **19 of 71 leads (27%) cannot be contacted** because they did not tick the box on the form.
 
-## Disparador de journey · de la clase de prueba al primer bono
+## Segment 2 · Pack almost used up (≤ 2 classes) → renewal
 
 | | |
 |---|---|
-| **Evento que lo inicia** | Pasan 14 días desde que la persona pidió la clase de prueba sin haber comprado ningún bono |
-| **Quién entra** | Leads con consentimiento y un canal válido (segmento 1) |
-| **Quién queda fuera** | Quien compra un bono (sale del journey en ese momento); quien no tiene consentimiento; quien tiene un posible duplicado sin revisar (podría ser ya alumna con otro email); quien recibió este journey en los últimos 90 días |
-| **Mensajes** | Día 14: recordatorio de su clase de prueba y horarios a su hora preferida. Día 21: un único descuento en el primer bono de 5 clases. Día 28: fin. Quien no abre ni compra queda suprimido 90 días |
-| **Grupo de control** | El 20 % de quienes entran no recibe nada. Se elige de forma fija por `contact_id` (resto de dividir entre 5 igual a 0), así que una persona no cambia de grupo entre envíos. En el CRM: "Excluir el grupo de control" da la lista de envío y "Solo el grupo de control", la de comparación |
-| **Cómo se sabe si funcionó** | Conversión a primer bono en los 30 días siguientes: grupo que recibe frente a grupo de control. Si la diferencia no paga el descuento, se quita el descuento y se deja solo el recordatorio |
+| **Condition in the data** | Has a valid pack with 2 classes or fewer left |
+| **Action** | Renewal reminder at the right moment, at their usual class time. No discount: they have already decided to keep coming |
+| **Saved rule** | `{"max_classes_remaining": 2}` |
+| **Size** | 6 people meet the condition → **3 with consent** |
 
-**Limitación honesta:** con 34 personas y 11 de control, una sola tanda no da una diferencia fiable. Hay que acumular varias semanas de entradas antes de concluir nada.
+It is small because it is a one-day snapshot. The rule runs daily, and every day the people who have just used up classes enter it. It is the easiest revenue in the CRM: nobody needs convincing.
 
-## Otras audiencias preparadas en el CRM
+## Journey trigger · from trial class to first pack
 
-- **Cafetería sí, clases nunca** (venta cruzada): 67 personas cumplen la condición, pero **solo 7 tienen consentimiento**. Antes que una campaña, aquí hace falta pedir el consentimiento en la caja.
-- **Ex-alumnas sin venir en 90 días** (reactivación con parada definida).
-- **Mejores clientas, gasto ≥ 600 €** (sin descuento: acceso prioritario a horarios).
+| | |
+|---|---|
+| **Event that starts it** | 14 days pass since the person requested a trial class without buying any pack |
+| **Who enters** | Leads with consent and a valid channel (segment 1) |
+| **Who is excluded** | Anyone who buys a pack (they leave the journey at that moment); anyone without consent; anyone with a possible duplicate not yet reviewed (they might already be a client under another email); anyone who received this journey in the last 90 days |
+| **Messages** | Day 14: reminder of their trial class and class times at their preferred hour. Day 21: a single discount on a first 5-class pack. Day 28: end. Anyone who neither opens nor buys is suppressed for 90 days |
+| **Control group** | 20% of the people who enter receive nothing. They are chosen in a fixed way by `contact_id` (remainder of dividing by 5 equals 0), so a person never switches group between sends. In the CRM: "Exclude the control group" gives the send list and "Control group only" gives the comparison list |
+| **How we know it worked** | Conversion to a first pack within the next 30 days: group that receives vs control group. If the difference does not pay for the discount, the discount goes and only the reminder stays |
+
+**Honest limitation:** with 34 people and 11 in control, a single batch will not give a reliable difference. Several weeks of entries are needed before concluding anything.
+
+## Other audiences prepared in the CRM
+
+- **Café yes, classes never** (cross-sell): 67 people meet the condition, but **only 7 have consent**. Before any campaign, consent has to be asked for at the till.
+- **Lapsed clients, 90+ days** (win-back with a defined stop).
+- **Best clients, spend ≥ €600** (no discount: priority access to class times).
