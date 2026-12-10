@@ -40,4 +40,4 @@
 
 ## One thing I now understand that I did not before
 
-> PENDING: to be written by me.
+Having someone's mobile number does not mean you can write to them. The studio has the mobile of almost every café customer, because they give it to collect loyalty points, but almost half of the base (95 of 205 people) cannot be contacted because they never gave permission to receive messages. Before building any campaign, the first job of a CRM is to know who you are actually allowed to talk to.
