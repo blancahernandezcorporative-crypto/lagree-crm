@@ -715,9 +715,12 @@ language sql as $$ update review_queue set status = 'rejected' where review_id =
 -- volver a calcular. Con los mismos datos salen exactamente los mismos contact_id
 -- (el contador se reinicia y las filas se recorren siempre en el mismo orden).
 -- Los segmentos guardados se conservan: son reglas, no listas.
+-- security definer: reiniciar los contadores (restart identity) exige ser dueño de
+-- las secuencias, así que se ejecuta con los permisos de quien creó la función.
+-- Solo el servidor (service_role) puede llamarla: el público no tiene permiso.
 create or replace function reset_crm()
 returns table (step text, rows_processed int)
-language plpgsql as $$
+language plpgsql security definer set search_path = public as $$
 begin
   truncate contact_source_link, review_queue, interaction, pack, contact restart identity cascade;
   return query select * from resolve_identities();
